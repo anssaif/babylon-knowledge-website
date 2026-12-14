@@ -246,6 +246,17 @@
 
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
   .reveal.in { opacity: 1; transform: none; }
+  /* boxes zoom in from small, with a slight 3D tilt, as they enter */
+  .reveal.zoom { transform: perspective(900px) scale(.82) rotateX(10deg) translateY(30px); filter: blur(4px); transition: opacity .8s ease, transform .9s cubic-bezier(.16,1,.3,1), filter .8s ease; transition-delay: var(--d, 0s); }
+  .reveal.zoom.in { transform: none; filter: none; }
+  .reveal.zoom.in.settled { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; transition-delay: 0s; }
+
+  /* 3D tilt and cursor spotlight on hover */
+  .tilt { position: relative; transform-style: preserve-3d; will-change: transform; }
+  .tilt::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(217,115,26,0.13), transparent 60%); }
+  .tilt:hover::before { opacity: 1; }
+  .tilt > * { position: relative; }
 
   .card, .result, .id-box, .area, .sector-list li, .chips li, .btn { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease, color .25s ease; }
   .card:hover, .result:hover, .id-box:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(11,31,58,0.10); border-color: #C9D2DE; }
@@ -698,8 +709,32 @@
   var groups = document.querySelectorAll('.section-head, .grid-3, .steps, .tech-groups, .gov-grid, .id-row, .stats, .sector-list, .cert-list, .about-grid, .contact-grid');
   groups.forEach(function (g) {
     var kids = g.matches('.section-head') ? [g] : Array.prototype.slice.call(g.children);
-    kids.forEach(function (k, i) { k.classList.add('reveal'); k.style.setProperty('--d', Math.min(i, 8) * 0.07 + 's'); });
+    var boxy = g.matches('.grid-3, .tech-groups, .gov-grid, .id-row, .steps');
+    kids.forEach(function (k, i) {
+      k.classList.add('reveal');
+      if (boxy) k.classList.add('zoom');
+      k.style.setProperty('--d', Math.min(i, 8) * (boxy ? 0.09 : 0.07) + 's');
+    });
   });
+  // once a box has zoomed in, switch to quick transitions so the hover tilt feels responsive
+  document.addEventListener('transitionend', function (e) {
+    if (e.target.classList && e.target.classList.contains('zoom') && e.propertyName === 'transform') e.target.classList.add('settled');
+  });
+
+  // 3D tilt that follows the mouse, plus a soft spotlight
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.card, .result, .id-box, .hero-card').forEach(function (el) {
+      el.classList.add('tilt');
+      var max = el.classList.contains('hero-card') ? 4 : 7;
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+        if (el.classList.contains('reveal') && !el.classList.contains('settled') && el.classList.contains('zoom')) return;
+        el.style.transform = 'perspective(800px) rotateY(' + ((x - .5) * max * 2) + 'deg) rotateX(' + ((.5 - y) * max * 2) + 'deg) translateY(-4px) scale(1.02)';
+      });
+      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    });
+  }
   if (!('IntersectionObserver' in window) || reduce) {
     document.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
   } else {
