@@ -150,10 +150,10 @@
   .stat-label { font-size: 14px; color: var(--muted); }
 
   /* gov strip */
-  .gov-strip { background: var(--navy); color: #C8D3E3; padding: 18px 0; font-size: 14px; }
+  .gov-strip { background: var(--blue-soft); color: var(--body); border-bottom: 1px solid var(--line); padding: 18px 0; font-size: 14px; }
   .gov-strip .wrap { display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: center; justify-content: space-between; }
-  .gov-strip strong { color: #fff; font-weight: 600; }
-  .gov-strip a { color: #fff; font-weight: 600; }
+  .gov-strip strong { color: var(--navy); font-weight: 600; }
+  .gov-strip a { color: var(--blue); font-weight: 600; }
 
   /* sectors */
   .sectors { padding: 44px 0; border-bottom: 1px solid var(--line); }
@@ -231,9 +231,9 @@
   .form-status.ok { color: #166534; }
   .form-status.err { color: #B42318; }
 
-  footer { background: var(--navy); color: #AAB6C8; padding: 40px 0; font-size: 14px; }
+  footer { background: var(--bg-alt); color: var(--muted); border-top: 1px solid var(--line); padding: 40px 0; font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-  footer a { color: #DCE3ED; margin-left: 20px; }
+  footer a { color: var(--navy); margin-left: 20px; }
 
   /* ── motion and interaction ── */
   .nav { transition: box-shadow .25s; }
@@ -263,10 +263,10 @@
   .card:hover h3 { color: var(--blue); }
   .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(11,31,58,0.22); }
   .btn-outline:hover { transform: translateY(-1px); }
-  .area:hover .area-icon { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .area:hover .area-icon { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent); }
   .area-icon { transition: background .25s, color .25s, border-color .25s; }
   .sector-list li:hover { border-color: var(--navy); color: var(--navy); transform: translateY(-2px); }
-  .chips li:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chips li:hover { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent); }
 
   .hero h1 span { background: linear-gradient(90deg, var(--accent-dark), var(--accent) 50%, var(--accent-dark)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
   @keyframes shine { to { background-position: -200% 0; } }
@@ -277,14 +277,14 @@
   .flow .pulse.p2 { animation-delay: .9s; } .flow .pulse.p3 { animation-delay: 1.8s; }
   @keyframes flow { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }
   .flow .node { fill: #fff; stroke: #C9D2DE; stroke-width: 1.2; }
-  .flow .hub { fill: var(--navy); }
+  .flow .hub { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.5; }
   .flow .hub-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ring 2.8s ease-out infinite; }
   .head-row { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: center; margin-bottom: 48px; }
   .head-row .section-head { margin-bottom: 0; }
   .flow-slot { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 18px 14px; }
   section.alt .flow-slot { background: #fff; }
   .flow-slot .flow { margin: 0; }
-  .flow .hub-box { fill: var(--navy); }
+  .flow .hub-box { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.5; }
   .flow .hub-box-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ringbox 2.8s ease-out infinite; }
   @keyframes ringbox { from { transform: scale(1); opacity: .7; } to { transform: scale(1.18, 1.45); opacity: 0; } }
   .chain-slot { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 18px 16px 10px; }
@@ -309,12 +309,24 @@
   .submit-btn:hover .arrow { transform: translateX(5px); }
   form { transition: box-shadow .3s, border-color .3s; }
   form:focus-within { border-color: #C9D2DE; box-shadow: 0 18px 40px rgba(11,31,58,0.09); }
+  .vflow { list-style: none; position: relative; margin: 2px 0 18px; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+  .vflow::before { content: ''; position: absolute; left: 18px; top: 22px; bottom: 36px; width: 2px; background: var(--line); }
+  .vflow::after { content: ''; position: absolute; left: 17px; top: 22px; width: 4px; height: 16px; border-radius: 2px; background: var(--accent); animation: vpulse var(--cycle, 4s) linear infinite; animation-delay: var(--off, 0s); }
+  @keyframes vpulse { from { top: 18px; opacity: 1; } 90% { opacity: 1; } to { top: calc(100% - 46px); opacity: 0; } }
+  .vflow li { display: flex; align-items: center; gap: 11px; position: relative; margin: 6px 0; padding: 3px 8px 3px 0; border-radius: 9px; animation-name: vlit; animation-iteration-count: infinite; animation-timing-function: ease; }
+  .vflow .ic { width: 38px; height: 38px; flex: none; border: 1px solid var(--line); border-radius: 9px; background: #fff; display: grid; place-items: center; position: relative; z-index: 1; transition: border-color .3s; }
+  .vflow .ic img { width: 24px; height: 24px; display: block; }
+  .vflow .ic.dot::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #C9D2DE; }
+  .vflow .lbl { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+  @keyframes vlit { 0%, 26%, 100% { background: transparent; } 6%, 20% { background: var(--accent-soft); } }
+  .vflow li { --lit: 0; }
+  .tech-group .chips { margin-top: 4px; }
   @media (max-width: 960px) { .head-row { grid-template-columns: 1fr; gap: 24px; } .flow-slot { max-width: 440px; } }
   @keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
   .flow text { font-family: Inter, sans-serif; font-size: 13px; fill: var(--muted); }
-  .flow .hub-t { fill: #fff; font-weight: 600; font-size: 13px; }
+  .flow .hub-t { fill: var(--navy); font-weight: 600; font-size: 13px; }
 
-  .to-top { position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--navy); color: #fff; cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; box-shadow: 0 8px 20px rgba(11,31,58,0.25); z-index: 40; }
+  .to-top { position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--navy); border: 1px solid var(--line); cursor: pointer; display: grid; place-items: center; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; box-shadow: 0 8px 20px rgba(11,31,58,0.25); z-index: 40; }
   .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -562,19 +574,14 @@
       <h2>The AWS stack we build with</h2>
       <p>We work across every layer, from contact flow design and AI orchestration to IoT, data pipelines and infrastructure as code.</p>
     </div>
-    <div class="chain-slot stack-flows">
-      <div class="stack-row"><span class="stack-label">Contact centers</span><div data-icons="chat|connect|bedrock|lambda|database" data-chain="Voice and chat|Amazon Connect|Bedrock AI agent|Lambda + APIs|CRM update"></div></div>
-      <div class="stack-row"><span class="stack-label">IoT monitoring</span><div data-offset="1.3" data-icons="iot-sensor|iot-core|iot-rule|location|alert" data-chain="Trackers and seals|AWS IoT Core|Rules + Lambda|Location Service|Control room alert"></div></div>
-      <div class="stack-row"><span class="stack-label">Public health data</span><div data-offset="2.6" data-icons="documents|lambda|s3|client|quick" data-chain="Case and lab feeds|Validation|S3 data lake|Analysis in R|Dashboards"></div></div>
-    </div>
     <div class="tech-groups">
-      <div class="card tech-group"><h3>Amazon Connect</h3><ul class="chips"><li>Contact flows and IVR</li><li>Streams.js · Chat.js</li><li>ConnectQ.js</li><li>Cases and Tasks APIs</li><li>Contact Lens</li><li>Outbound Campaigns</li><li>Chime SDK (SMA)</li></ul></div>
-      <div class="card tech-group"><h3>AI and agentic</h3><ul class="chips"><li>Bedrock Agents</li><li>Multi-agent orchestration</li><li>RAG (Kendra/OpenSearch)</li><li>Amazon Lex</li><li>Amazon Q in Connect</li><li>SageMaker ML</li><li>Guardrails and session management</li></ul></div>
-      <div class="card tech-group"><h3>Serverless and integration</h3><ul class="chips"><li>Lambda (Node.js · Python)</li><li>EventBridge · SNS · SQS</li><li>API Gateway · DynamoDB</li><li>Step Functions</li><li>S3 · CloudWatch</li><li>REST APIs · WebSocket</li><li>React.js · AWS Amplify</li></ul></div>
-      <div class="card tech-group"><h3>CRM and enterprise</h3><ul class="chips"><li>Salesforce Service Cloud</li><li>ServiceNow</li><li>Microsoft Dynamics</li><li>CTI adapters</li><li>Webhook handlers</li><li>Real-time data sync</li><li>Power BI · QuickSight</li></ul></div>
-      <div class="card tech-group"><h3>IoT and industrial IoT</h3><ul class="chips"><li>AWS IoT Core</li><li>IoT SiteWise · SiteWise Edge</li><li>IoT Greengrass</li><li>Amazon Location Service</li><li>IoT Device Defender</li><li>Trackers · E-seals · Sensors</li></ul></div>
-      <div class="card tech-group"><h3>Infrastructure and compliance</h3><ul class="chips"><li>CloudFormation</li><li>Terraform</li><li>AWS CDK</li><li>CI/CD pipelines</li><li>Multi-region DR</li><li>AWS Well-Architected</li><li>HIPAA · PCI DSS</li></ul></div>
-      <div class="card tech-group" style="grid-column: 1 / -1;"><h3>Legacy UC and telecom</h3><ul class="chips"><li>Cisco UCCX / UCCE</li><li>Webex Contact Center</li><li>SIP trunking · CUBE</li><li>CUCM · IMP · CCX</li><li>Microsoft Teams</li><li>Jabber · Variphy</li></ul></div>
+      <div class="card tech-group"><h3>Amazon Connect</h3><ol class="vflow" data-steps="chat:Customer calls or chats|connect:Contact flow and IVR|users:Routed to the right agent|client:Agent desktop (CCP)"></ol><ul class="chips"><li>Contact flows and IVR</li><li>Streams.js · Chat.js</li><li>ConnectQ.js</li><li>Cases and Tasks APIs</li><li>Contact Lens</li><li>Outbound Campaigns</li><li>Chime SDK (SMA)</li></ul></div>
+      <div class="card tech-group"><h3>AI and agentic</h3><ol class="vflow" data-steps="chat:Customer question|lex:Amazon Lex intent|bedrock:Bedrock agent|kendra:Knowledge search|users:Answer or live handoff"></ol><ul class="chips"><li>Bedrock Agents</li><li>Multi-agent orchestration</li><li>RAG (Kendra/OpenSearch)</li><li>Amazon Lex</li><li>Amazon Q in Connect</li><li>SageMaker ML</li><li>Guardrails and session management</li></ul></div>
+      <div class="card tech-group"><h3>Serverless and integration</h3><ol class="vflow" data-steps="eventbridge:Event arrives|lambda:Lambda function|step-functions:Step Functions workflow|dynamodb:Saved to DynamoDB"></ol><ul class="chips"><li>Lambda (Node.js · Python)</li><li>EventBridge · SNS · SQS</li><li>API Gateway · DynamoDB</li><li>Step Functions</li><li>S3 · CloudWatch</li><li>REST APIs · WebSocket</li><li>React.js · AWS Amplify</li></ul></div>
+      <div class="card tech-group"><h3>CRM and enterprise</h3><ol class="vflow" data-steps="connect:Call arrives|lambda:CTI adapter|database:CRM screen pop|quick:Performance dashboard"></ol><ul class="chips"><li>Salesforce Service Cloud</li><li>ServiceNow</li><li>Microsoft Dynamics</li><li>CTI adapters</li><li>Webhook handlers</li><li>Real-time data sync</li><li>Power BI · QuickSight</li></ul></div>
+      <div class="card tech-group"><h3>IoT and industrial IoT</h3><ol class="vflow" data-steps="iot-sensor:Tracker or sensor|iot-core:AWS IoT Core|iot-rule:IoT rule|location:Live map and geofence|alert:Control room alert"></ol><ul class="chips"><li>AWS IoT Core</li><li>IoT SiteWise · SiteWise Edge</li><li>IoT Greengrass</li><li>Amazon Location Service</li><li>IoT Device Defender</li><li>Trackers · E-seals · Sensors</li></ul></div>
+      <div class="card tech-group"><h3>Infrastructure and compliance</h3><ol class="vflow" data-steps="git:Code in Git|codepipeline:CI/CD pipeline|cloudformation:CloudFormation stack|cloudwatch:Monitored in CloudWatch"></ol><ul class="chips"><li>CloudFormation</li><li>Terraform</li><li>AWS CDK</li><li>CI/CD pipelines</li><li>Multi-region DR</li><li>AWS Well-Architected</li><li>HIPAA · PCI DSS</li></ul></div>
+      <div class="card tech-group" style="grid-column: 1 / -1;"><h3>Legacy UC and telecom</h3><ol class="vflow" data-steps="server:Cisco or legacy PBX|:SIP trunk and CUBE|connect:Amazon Connect|users:Agents on new platform"></ol><ul class="chips"><li>Cisco UCCX / UCCE</li><li>Webex Contact Center</li><li>SIP trunking · CUBE</li><li>CUCM · IMP · CCX</li><li>Microsoft Teams</li><li>Jabber · Variphy</li></ul></div>
     </div>
   </div>
 </section>
@@ -802,6 +809,24 @@
       steps.forEach(function (t, i) { s += box(i * (bw + g) + 1, cy - bh / 2, bw - 2, bh, t, i); });
     }
     slot.innerHTML = '<svg class="flow chain" viewBox="' + vb + '" role="img" aria-label="' + esc(steps.join(', then ')) + '">' + s + '</svg>';
+  });
+
+  // small vertical flow inside each technology card: data-steps="icon:Label|icon:Label"
+  document.querySelectorAll('.vflow').forEach(function (ol, k) {
+    var steps = ol.getAttribute('data-steps').split('|'), n = steps.length, cycle = n * 0.9, off = (k % 3) * 0.6;
+    ol.style.setProperty('--cycle', cycle + 's'); ol.style.setProperty('--off', off + 's');
+    steps.forEach(function (st, i) {
+      var p = st.indexOf(':'), ic = st.slice(0, p), label = st.slice(p + 1);
+      var li = document.createElement('li');
+      li.style.animationDelay = (i * 0.9 + off) + 's';
+      li.style.animationDuration = cycle + 's';
+      var box = document.createElement('span'); box.className = 'ic';
+      if (ic) { var img = document.createElement('img'); img.src = '/img/aws/' + ic + '.svg'; img.alt = ''; img.width = 24; img.height = 24; box.appendChild(img); }
+      else { box.classList.add('dot'); }
+      var t = document.createElement('span'); t.className = 'lbl'; t.textContent = label;
+      li.appendChild(box); li.appendChild(t); ol.appendChild(li);
+    });
+    ol.setAttribute('aria-label', steps.map(function (s) { return s.slice(s.indexOf(':') + 1); }).join(', then '));
   });
 
   // reveal on scroll, staggered within each grid
