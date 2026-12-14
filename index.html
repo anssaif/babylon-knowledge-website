@@ -122,7 +122,7 @@
   .brand-word .bw1 { font-size: 19px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
   .brand-word .bw2 { font-size: 9.5px; font-weight: 600; color: #6B778A; letter-spacing: .28em; margin-top: 6px; }
   .brand:hover { text-decoration: none; }
-  .nav-links { display: flex; gap: 26px; list-style: none; }
+  .nav-links { display: flex; gap: 26px; list-style: none; align-items: center; }
   .nav-links a { color: var(--body); font-size: 14.5px; font-weight: 500; }
   .nav-links a:hover { color: var(--navy); text-decoration: none; }
   .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
@@ -275,6 +275,36 @@
   .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
   .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
   .nav-links a.active { color: var(--navy); }
+  /* hover menus */
+  .nav-links > li.has-menu { height: 68px; display: flex; align-items: center; }
+  .nav-links .caret { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; margin-left: 4px; vertical-align: -2px; transition: transform .2s; }
+  .has-menu:hover .caret, .has-menu:focus-within .caret { transform: rotate(180deg); }
+  .mega { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 8px); background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(11,31,58,0.14); padding: 22px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s, transform .18s, visibility .18s; z-index: 60; }
+  .has-menu:hover .mega, .has-menu:focus-within .mega { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+  .has-menu.shut .mega { opacity: 0; visibility: hidden; pointer-events: none; }
+  .mega a::after { display: none; }
+  .mega-sol { width: min(940px, calc(100vw - 40px)); }
+  .mega-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 22px; }
+  .mega-col + .mega-col { border-left: 1px solid var(--line); padding-left: 22px; }
+  .mega .mega-h { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .mega a.mega-h:hover { color: var(--accent-dark); }
+  .mega ul { list-style: none; }
+  .mega button { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; font: inherit; background: none; border: 0; border-radius: 10px; padding: 7px 8px; cursor: pointer; color: var(--ink); transition: background .15s; }
+  .mega button:hover, .mega button:focus-visible { background: var(--blue-soft); outline: none; }
+  .mega-sol button svg { width: 30px; height: 30px; flex: none; padding: 6px; border-radius: 8px; background: var(--blue-soft); fill: none; stroke: var(--blue); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; transition: background .15s, stroke .15s; }
+  .mega-sol button:hover svg { background: var(--navy); stroke: #fff; }
+  .mega-sol button span { font-size: 14px; font-weight: 500; line-height: 1.3; }
+  .mega-sol button em { display: inline-block; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--blue); background: #fff; border: 1px solid #BFD3EC; border-radius: 999px; padding: 0 7px; margin-left: 6px; vertical-align: 1px; }
+  .mega-tech-menu { width: min(720px, calc(100vw - 40px)); }
+  .mega-h-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .mega-h-row > a { font-size: 13.5px; font-weight: 600; color: var(--blue); }
+  .mega-tech { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+  .mega-tech img { width: 36px; height: 36px; flex: none; }
+  .mega-tech span { display: block; }
+  .mega-tech b { display: block; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .mega-tech small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+  .card.flash { animation: cardflash 2.2s ease; }
+  @keyframes cardflash { 0%, 100% { box-shadow: none; } 15%, 60% { box-shadow: 0 0 0 3px var(--accent), 0 18px 40px rgba(217,115,26,0.18); border-color: var(--accent); } }
   .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 60; }
 
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
@@ -515,6 +545,8 @@
     .steps, .stats, .id-row { grid-template-columns: 1fr 1fr; }
     .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); padding: 8px 28px 16px; }
     .nav-links.open { display: flex; }
+    .nav-links > li.has-menu { height: auto; display: block; }
+    .mega, .nav-links .caret { display: none; }
     .nav-links a { display: block; padding: 10px 0; }
     .menu-btn { display: inline-flex; }
     .nav .btn { display: none; }
@@ -1432,6 +1464,72 @@
       var hint = document.createElement('span'); hint.className = 'open-hint'; hint.textContent = 'View a sample →'; c.appendChild(hint);
       c.addEventListener('click', function () { open(title, c); });
       c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(title, c); } });
+    });
+  })();
+
+  // hover menus under Solutions and Technology, built from the page so they stay in sync
+  (function () {
+    var links = document.getElementById('navLinks'); if (!links) return;
+    function li(href) { var a = links.querySelector('a[href="' + href + '"]'); return a && a.parentNode; }
+    var caret = '<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    function flash(el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+      setTimeout(function () { el.classList.remove('flash'); }, 2200);
+    }
+    function closeAll() {
+      links.querySelectorAll('.has-menu').forEach(function (m) { m.classList.add('shut'); m.querySelector('a').setAttribute('aria-expanded', 'false'); });
+      if (document.activeElement && links.contains(document.activeElement)) document.activeElement.blur();
+    }
+    function build(item, html, cls) {
+      if (!item) return null;
+      item.classList.add('has-menu');
+      var a = item.querySelector('a'); a.insertAdjacentHTML('beforeend', caret);
+      a.setAttribute('aria-haspopup', 'true'); a.setAttribute('aria-expanded', 'false');
+      var m = document.createElement('div'); m.className = 'mega ' + cls; m.innerHTML = html; item.appendChild(m);
+      item.addEventListener('mouseenter', function () { item.classList.remove('shut'); a.setAttribute('aria-expanded', 'true'); });
+      item.addEventListener('mouseleave', function () { item.classList.remove('shut'); a.setAttribute('aria-expanded', 'false'); });
+      item.addEventListener('focusin', function () { item.classList.remove('shut'); a.setAttribute('aria-expanded', 'true'); });
+      item.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); a.focus(); } });
+      return m;
+    }
+    function svg(path) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>'; }
+    function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    // Solutions: three columns, one per area, listing that area's service cards
+    var AREAS = [['contact-centers', 'Contact centers and AI'], ['iot', 'IoT and tracking'], ['public-health', 'Public health data']];
+    var sol = '<div class="mega-cols">';
+    AREAS.forEach(function (ar) {
+      var sec = document.getElementById(ar[0]); if (!sec) return;
+      sol += '<div class="mega-col"><a class="mega-h" href="#' + ar[0] + '">' + ar[1] + ' <span aria-hidden="true">&rarr;</span></a><ul>';
+      sec.querySelectorAll('.grid-3 > .card').forEach(function (c, i) {
+        var t = c.querySelector('h3').textContent, ic = LINE[c.getAttribute('data-icon')] || '';
+        sol += '<li><button type="button" data-sec="' + ar[0] + '" data-i="' + i + '">' + svg(ic) + '<span>' + esc(t) + (c.classList.contains('clickable') ? '<em>Sample view</em>' : '') + '</span></button></li>';
+      });
+      sol += '</ul></div>';
+    });
+    sol += '</div>';
+    var solMenu = build(li('#solutions'), sol, 'mega-sol');
+    if (solMenu) solMenu.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) { if (e.target.closest('a')) closeAll(); return; }
+      var card = document.querySelectorAll('#' + b.getAttribute('data-sec') + ' .grid-3 > .card')[+b.getAttribute('data-i')];
+      closeAll();
+      if (card.classList.contains('clickable')) card.click(); else flash(card);
+    });
+
+    // Technology: the stack, one row per tech card; a click opens its full flow
+    var TICON = { 'Amazon Connect': 'connect', 'AI and agentic': 'bedrock', 'Serverless and integration': 'lambda', 'CRM and enterprise': 'database', 'IoT and industrial IoT': 'iot-core', 'Infrastructure and compliance': 'cloudformation', 'Legacy UC and telecom': 'server' };
+    var tcards = document.querySelectorAll('.tech-group');
+    var tech = '<div class="mega-h-row"><span class="mega-h">The AWS stack we build with</span><a href="#technology">See all &rarr;</a></div><ul class="mega-tech">';
+    tcards.forEach(function (c, i) {
+      var t = c.querySelector('h3').textContent, intro = (STAGES[t] && STAGES[t].intro) || '';
+      tech += '<li><button type="button" data-i="' + i + '"><img src="/img/aws/' + (TICON[t] || 'connect') + '.svg" alt=""><span><b>' + esc(t) + '</b><small>' + esc(intro) + '</small></span></button></li>';
+    });
+    tech += '</ul>';
+    var techMenu = build(li('#technology'), tech, 'mega-tech-menu');
+    if (techMenu) techMenu.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) { if (e.target.closest('a')) closeAll(); return; }
+      var card = tcards[+b.getAttribute('data-i')]; closeAll(); card.click();
     });
   })();
 
