@@ -365,6 +365,50 @@
   .xref-link em { font-style: normal; font-weight: 600; color: var(--blue); }
   .modal-chips li.match { background: var(--blue-soft); border-color: var(--blue); color: var(--navy); font-weight: 600; }
   .modal.swap { animation: swapin .35s ease; }
+  /* sample dashboard */
+  .clickable { cursor: pointer; }
+  .flow-slot.clickable .open-hint { display: block; text-align: center; margin-top: 8px; }
+  .clickable:hover .open-hint { text-decoration: underline; }
+  .dash h3 { margin-bottom: 6px; }
+  .dash-note { font-size: 14px; background: var(--accent-soft); border: 1px solid #F3C9A3; color: #7A3E0A; border-radius: 10px; padding: 10px 14px; margin: 10px 0 18px; }
+  .dash-filter { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; padding: 3px; margin-bottom: 16px; background: var(--bg-alt); }
+  .dash-filter button { font: inherit; font-size: 13.5px; border: 0; background: transparent; padding: 6px 14px; border-radius: 7px; cursor: pointer; color: var(--body); }
+  .dash-filter button.on { background: #fff; color: var(--navy); font-weight: 600; box-shadow: 0 1px 3px rgba(11,31,58,0.12); }
+  .dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .kpi { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #fff; }
+  .kpi span { display: block; font-size: 13px; color: var(--muted); }
+  .kpi b { display: block; font-size: 28px; color: var(--navy); letter-spacing: -0.02em; margin: 2px 0; }
+  .kpi em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+  .kpi em.up { color: var(--accent-dark); font-weight: 600; }
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .dash-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #fff; }
+  .dash-card h4 { font-size: 14.5px; margin-bottom: 8px; }
+  .dash-chart svg { width: 100%; height: auto; display: block; }
+  .dash-chart .grid { stroke: #EDF1F5; stroke-width: 1; }
+  .dash-chart .ax { font-size: 11.5px; fill: var(--muted); font-family: Inter, sans-serif; }
+  .dash-chart .val, .dash-chart .lbl { font-size: 12px; fill: var(--ink); font-weight: 600; font-family: Inter, sans-serif; }
+  .dash-chart .area { fill: rgba(31,95,173,0.08); }
+  .dash-chart .line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 2000; animation: draw 1.4s ease forwards; }
+  @keyframes draw { from { stroke-dashoffset: 2000; } to { stroke-dashoffset: 0; } }
+  .dash-chart .last { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+  .dash-chart .cross { stroke: #9AA6B6; stroke-width: 1; stroke-dasharray: 3 3; opacity: 0; }
+  .dash-chart .hov { fill: #fff; stroke: var(--blue); stroke-width: 2; }
+  .dash-chart .hit { fill: transparent; cursor: crosshair; }
+  .dash-chart .bar { fill: #8DB3DE; transform-origin: left; transform-box: fill-box; animation: grow .9s cubic-bezier(.16,1,.3,1) both; cursor: pointer; }
+  .dash-chart .bar.hi { fill: var(--blue); }
+  .dash-chart .bar:hover { fill: var(--navy); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .dash-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .dash-table th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .dash-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); color: var(--ink); }
+  .dash-table tr:last-child td { border-bottom: 0; }
+  .st { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .st.warn { background: #FEF3C7; color: #8A5A00; }
+  .st.ok { background: #E7F5EC; color: #1E6B3A; }
+  .dash-foot { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .dash-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13px; color: var(--ink); box-shadow: 0 8px 20px rgba(11,31,58,0.15); opacity: 0; transition: opacity .12s; z-index: 5; }
+  .dash-tip.on { opacity: 1; }
+  @media (max-width: 820px) { .dash-kpis { grid-template-columns: 1fr 1fr; } .dash-grid { grid-template-columns: 1fr; } }
   @keyframes swapin { from { opacity: .4; transform: translateX(14px); } to { opacity: 1; transform: none; } }
   @media (max-width: 820px) {
     .bigflow { grid-auto-flow: row; }
@@ -1002,6 +1046,107 @@
     card.addEventListener('click', function () { openModal(card); });
     card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } });
   });
+
+  // sample public health dashboard (made-up numbers, clearly labeled) opened from the analysis card
+  (function () {
+    var weeks = [64,58,61,55,59,63,70,68,74,81,79,88,95,92,101,97,104,112,108,117,121,115,126,119,127,142];
+    var regions = [['Region A',212],['Region B',176],['Region C',298],['Region D',141],['Region E',119],['Region F',87]];
+    var dm = document.createElement('div');
+    dm.className = 'modal-bg'; dm.setAttribute('hidden', '');
+    dm.innerHTML =
+      '<div class="modal dash" role="dialog" aria-modal="true" aria-labelledby="dashTitle"><button class="modal-x" aria-label="Close">&times;</button>' +
+      '<div class="eyebrow">Sample dashboard</div><h3 id="dashTitle">Weekly surveillance overview</h3>' +
+      '<p class="dash-note"><strong>Illustration only.</strong> Every number here is made up to show the kind of dashboard we build. No real patient or program data is shown.</p>' +
+      '<div class="dash-filter" role="group" aria-label="Time range"><button type="button" data-w="12" class="on">Last 12 weeks</button><button type="button" data-w="26">Last 26 weeks</button></div>' +
+      '<div class="dash-kpis">' +
+        '<div class="kpi"><span>Cases reported this week</span><b>142</b><em class="up">&#9650; 12% vs last week</em></div>' +
+        '<div class="kpi"><span>Lab results received</span><b>1,318</b><em>this week</em></div>' +
+        '<div class="kpi"><span>Data completeness</span><b>96%</b><em>required fields filled</em></div>' +
+        '<div class="kpi"><span>Sites reporting on time</span><b>24 of 25</b><em>1 site late</em></div>' +
+      '</div>' +
+      '<div class="dash-grid">' +
+        '<div class="dash-card"><h4>Weekly reported cases</h4><div class="dash-chart" id="dashLine"></div></div>' +
+        '<div class="dash-card"><h4>Cases by region, last 4 weeks</h4><div class="dash-chart" id="dashBars"></div></div>' +
+      '</div>' +
+      '<div class="dash-card"><h4>Data quality and signals</h4><table class="dash-table"><thead><tr><th>Status</th><th>What we found</th><th>Next step</th></tr></thead><tbody>' +
+        '<tr><td><span class="st warn">&#9888; Watch</span></td><td>Region C cases are 1.8 times its usual level for this time of year</td><td>Epidemiologist review</td></tr>' +
+        '<tr><td><span class="st warn">&#9888; Watch</span></td><td>Site 14 has sent no lab results for 3 days</td><td>Contact the site</td></tr>' +
+        '<tr><td><span class="st ok">&#10003; Done</span></td><td>37 duplicate records found and merged</td><td>None</td></tr>' +
+      '</tbody></table></div>' +
+      '<p class="dash-foot">In a real deployment, dashboards show approved, aggregate data only, and each organization keeps control of its own records.</p></div>';
+    document.body.appendChild(dm);
+    var tip = document.createElement('div'); tip.className = 'dash-tip'; tip.setAttribute('role', 'status'); dm.querySelector('.dash').appendChild(tip);
+    function showTip(html, x, y) { var r = dm.querySelector('.dash').getBoundingClientRect(); tip.innerHTML = html; tip.style.left = (x - r.left + 14) + 'px'; tip.style.top = (y - r.top + dm.querySelector('.dash').scrollTop - 10) + 'px'; tip.classList.add('on'); }
+    function hideTip() { tip.classList.remove('on'); }
+
+    function drawLine(n) {
+      var data = weeks.slice(-n), W = 520, H = 220, L = 40, R = 14, T = 14, B = 30, max = 160;
+      var x = function (i) { return L + i * (W - L - R) / (data.length - 1); }, y = function (v) { return T + (H - T - B) * (1 - v / max); };
+      var s = '';
+      [0, 40, 80, 120, 160].forEach(function (g) { s += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text class="ax" x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + '</text>'; });
+      var pts = data.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ');
+      var area = 'M' + x(0) + ',' + y(0) + ' L' + pts.split(' ').join(' L') + ' L' + x(data.length - 1) + ',' + y(0) + ' Z';
+      s += '<path class="area" d="' + area + '"/><polyline class="line" points="' + pts + '" style="--len:2000"/>';
+      var step = n > 12 ? 5 : 2;
+      data.forEach(function (v, i) { var wk = weeks.length - n + i + 1; if ((data.length - 1 - i) % step === 0) s += '<text class="ax" x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="' + (i === data.length - 1 ? 'end' : (i === 0 ? 'start' : 'middle')) + '">Wk ' + wk + '</text>'; });
+      s += '<circle class="last" cx="' + x(data.length - 1) + '" cy="' + y(data[data.length - 1]) + '" r="5"/>';
+      s += '<text class="lbl" x="' + (x(data.length - 1) - 8) + '" y="' + (y(data[data.length - 1]) - 12) + '" text-anchor="end">142</text>';
+      s += '<line class="cross" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '"/><circle class="hov" r="5" cx="-10" cy="-10"/><rect class="hit" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '"/>';
+      var el = dm.querySelector('#dashLine');
+      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Line chart of weekly reported cases, rising from ' + data[0] + ' to ' + data[data.length - 1] + ' over ' + n + ' weeks">' + s + '</svg>';
+      var svg = el.querySelector('svg'), cross = svg.querySelector('.cross'), hov = svg.querySelector('.hov');
+      svg.querySelector('.hit').addEventListener('mousemove', function (e) {
+        var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+        var i = Math.max(0, Math.min(data.length - 1, Math.round((px - L) / ((W - L - R) / (data.length - 1)))));
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.style.opacity = 1;
+        hov.setAttribute('cx', x(i)); hov.setAttribute('cy', y(data[i]));
+        showTip('<b>Week ' + (weeks.length - n + i + 1) + '</b><br>' + data[i] + ' cases', e.clientX, e.clientY);
+      });
+      svg.querySelector('.hit').addEventListener('mouseleave', function () { cross.style.opacity = 0; hov.setAttribute('cx', -10); hideTip(); });
+    }
+    function drawBars() {
+      var W = 520, H = 220, L = 74, R = 40, T = 6, rowH = (H - T - 8) / regions.length, max = 320, s = '';
+      regions.forEach(function (r, i) {
+        var y = T + i * rowH, w = (W - L - R) * r[1] / max, bh = rowH - 12;
+        s += '<text class="ax" x="' + (L - 10) + '" y="' + (y + bh / 2 + 4) + '" text-anchor="end">' + r[0] + '</text>';
+        s += '<rect class="bar' + (r[0] === 'Region C' ? ' hi' : '') + '" x="' + L + '" y="' + y + '" height="' + bh + '" width="' + w + '" rx="4" style="--w:' + w + 'px" data-i="' + i + '"/>';
+        s += '<text class="val" x="' + (L + w + 6) + '" y="' + (y + bh / 2 + 4) + '">' + r[1] + '</text>';
+      });
+      var el = dm.querySelector('#dashBars');
+      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bar chart of cases by region; Region C is highest at 298">' + s + '</svg>';
+      el.querySelectorAll('.bar').forEach(function (b) {
+        b.addEventListener('mousemove', function (e) { var r = regions[+b.getAttribute('data-i')]; showTip('<b>' + r[0] + '</b><br>' + r[1] + ' cases, last 4 weeks', e.clientX, e.clientY); });
+        b.addEventListener('mouseleave', hideTip);
+      });
+    }
+    dm.querySelectorAll('.dash-filter button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        dm.querySelectorAll('.dash-filter button').forEach(function (o) { o.classList.toggle('on', o === b); });
+        drawLine(+b.getAttribute('data-w'));
+      });
+    });
+    var last = null;
+    function openDash(from) {
+      last = from; drawLine(12); drawBars();
+      dm.querySelectorAll('.dash-filter button').forEach(function (o, i) { o.classList.toggle('on', i === 0); });
+      dm.removeAttribute('hidden'); requestAnimationFrame(function () { dm.classList.add('open'); });
+      document.body.style.overflow = 'hidden'; dm.querySelector('.modal-x').focus();
+    }
+    function closeDash() { dm.classList.remove('open'); hideTip(); setTimeout(function () { dm.setAttribute('hidden', ''); }, 250); document.body.style.overflow = ''; if (last) last.focus(); }
+    dm.addEventListener('click', function (e) { if (e.target === dm || e.target.classList.contains('modal-x')) closeDash(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dm.hasAttribute('hidden')) closeDash(); });
+    var triggers = [];
+    document.querySelectorAll('#public-health .card h3').forEach(function (h) { if (/analysis and dashboards/i.test(h.textContent)) triggers.push(h.parentNode); });
+    var ph = document.querySelector('#public-health .flow-slot'); if (ph) triggers.push(ph);
+    triggers.forEach(function (t) {
+      t.classList.add('clickable'); t.setAttribute('tabindex', '0'); t.setAttribute('role', 'button');
+      t.setAttribute('aria-label', 'Open a sample public health dashboard');
+      var hint = document.createElement('span'); hint.className = 'open-hint'; hint.textContent = 'View a sample dashboard →';
+      t.appendChild(hint);
+      t.addEventListener('click', function () { openDash(t); });
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDash(t); } });
+    });
+  })();
 
   // reveal on scroll, staggered within each grid
   var groups = document.querySelectorAll('.section-head, .flow-slot, .chain-slot, .grid-3, .steps, .tech-groups, .gov-grid, .id-row, .stats, .sector-list, .cert-list, .about-grid, .contact-grid');
