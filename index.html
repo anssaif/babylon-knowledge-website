@@ -188,7 +188,7 @@
   .step .n { font-size: 13px; font-weight: 700; color: var(--accent-dark); margin-bottom: 6px; display: block; }
 
   /* tech */
-  .tech-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tech-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .tech-group h3 { font-size: 15px; margin-bottom: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
   .chips li { font-size: 13.5px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-alt); color: var(--ink); cursor: default; }
@@ -309,17 +309,16 @@
   .submit-btn:hover .arrow { transform: translateX(5px); }
   form { transition: box-shadow .3s, border-color .3s; }
   form:focus-within { border-color: #C9D2DE; box-shadow: 0 18px 40px rgba(11,31,58,0.09); }
-  .vflow { list-style: none; position: relative; margin: 2px 0 18px; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
-  .vflow::before { content: ''; position: absolute; left: 18px; top: 22px; bottom: 36px; width: 2px; background: var(--line); }
-  .vflow::after { content: ''; position: absolute; left: 17px; top: 22px; width: 4px; height: 16px; border-radius: 2px; background: var(--accent); animation: vpulse var(--cycle, 4s) linear infinite; animation-delay: var(--off, 0s); }
-  @keyframes vpulse { from { top: 18px; opacity: 1; } 90% { opacity: 1; } to { top: calc(100% - 46px); opacity: 0; } }
-  .vflow li { display: flex; align-items: center; gap: 11px; position: relative; margin: 6px 0; padding: 3px 8px 3px 0; border-radius: 9px; animation-name: vlit; animation-iteration-count: infinite; animation-timing-function: ease; }
-  .vflow .ic { width: 38px; height: 38px; flex: none; border: 1px solid var(--line); border-radius: 9px; background: #fff; display: grid; place-items: center; position: relative; z-index: 1; transition: border-color .3s; }
-  .vflow .ic img { width: 24px; height: 24px; display: block; }
+  .vflow { list-style: none; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 4px 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--line); }
+  .vflow::before { content: ''; position: absolute; top: 26px; left: 12%; right: 12%; height: 2px; background: var(--line); }
+  .vflow::after { content: ''; position: absolute; top: 25px; left: 12%; width: 18px; height: 4px; border-radius: 2px; background: var(--accent); animation: hpulse var(--cycle, 4s) linear infinite; animation-delay: var(--off, 0s); }
+  @keyframes hpulse { from { left: 12%; opacity: 1; } 92% { opacity: 1; } to { left: calc(88% - 18px); opacity: 0; } }
+  .vflow li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; position: relative; padding: 6px 2px 8px; border-radius: 10px; animation-name: vlit; animation-iteration-count: infinite; animation-timing-function: ease; }
+  .vflow .ic { width: 40px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 10px; background: #fff; display: grid; place-items: center; position: relative; z-index: 1; }
+  .vflow .ic img { width: 26px; height: 26px; display: block; }
   .vflow .ic.dot::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #C9D2DE; }
-  .vflow .lbl { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+  .vflow .lbl { font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--ink); }
   @keyframes vlit { 0%, 26%, 100% { background: transparent; } 6%, 20% { background: var(--accent-soft); } }
-  .vflow li { --lit: 0; }
   .tech-group .chips { margin-top: 4px; }
   @media (max-width: 960px) { .head-row { grid-template-columns: 1fr; gap: 24px; } .flow-slot { max-width: 440px; } }
   @keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
@@ -575,13 +574,13 @@
       <p>We work across every layer, from contact flow design and AI orchestration to IoT, data pipelines and infrastructure as code.</p>
     </div>
     <div class="tech-groups">
-      <div class="card tech-group"><h3>Amazon Connect</h3><ol class="vflow" data-steps="chat:Customer calls or chats|connect:Contact flow and IVR|users:Routed to the right agent|client:Agent desktop (CCP)"></ol><ul class="chips"><li>Contact flows and IVR</li><li>Streams.js · Chat.js</li><li>ConnectQ.js</li><li>Cases and Tasks APIs</li><li>Contact Lens</li><li>Outbound Campaigns</li><li>Chime SDK (SMA)</li></ul></div>
-      <div class="card tech-group"><h3>AI and agentic</h3><ol class="vflow" data-steps="chat:Customer question|lex:Amazon Lex intent|bedrock:Bedrock agent|kendra:Knowledge search|users:Answer or live handoff"></ol><ul class="chips"><li>Bedrock Agents</li><li>Multi-agent orchestration</li><li>RAG (Kendra/OpenSearch)</li><li>Amazon Lex</li><li>Amazon Q in Connect</li><li>SageMaker ML</li><li>Guardrails and session management</li></ul></div>
-      <div class="card tech-group"><h3>Serverless and integration</h3><ol class="vflow" data-steps="eventbridge:Event arrives|lambda:Lambda function|step-functions:Step Functions workflow|dynamodb:Saved to DynamoDB"></ol><ul class="chips"><li>Lambda (Node.js · Python)</li><li>EventBridge · SNS · SQS</li><li>API Gateway · DynamoDB</li><li>Step Functions</li><li>S3 · CloudWatch</li><li>REST APIs · WebSocket</li><li>React.js · AWS Amplify</li></ul></div>
-      <div class="card tech-group"><h3>CRM and enterprise</h3><ol class="vflow" data-steps="connect:Call arrives|lambda:CTI adapter|database:CRM screen pop|quick:Performance dashboard"></ol><ul class="chips"><li>Salesforce Service Cloud</li><li>ServiceNow</li><li>Microsoft Dynamics</li><li>CTI adapters</li><li>Webhook handlers</li><li>Real-time data sync</li><li>Power BI · QuickSight</li></ul></div>
-      <div class="card tech-group"><h3>IoT and industrial IoT</h3><ol class="vflow" data-steps="iot-sensor:Tracker or sensor|iot-core:AWS IoT Core|iot-rule:IoT rule|location:Live map and geofence|alert:Control room alert"></ol><ul class="chips"><li>AWS IoT Core</li><li>IoT SiteWise · SiteWise Edge</li><li>IoT Greengrass</li><li>Amazon Location Service</li><li>IoT Device Defender</li><li>Trackers · E-seals · Sensors</li></ul></div>
-      <div class="card tech-group"><h3>Infrastructure and compliance</h3><ol class="vflow" data-steps="git:Code in Git|codepipeline:CI/CD pipeline|cloudformation:CloudFormation stack|cloudwatch:Monitored in CloudWatch"></ol><ul class="chips"><li>CloudFormation</li><li>Terraform</li><li>AWS CDK</li><li>CI/CD pipelines</li><li>Multi-region DR</li><li>AWS Well-Architected</li><li>HIPAA · PCI DSS</li></ul></div>
-      <div class="card tech-group" style="grid-column: 1 / -1;"><h3>Legacy UC and telecom</h3><ol class="vflow" data-steps="server:Cisco or legacy PBX|:SIP trunk and CUBE|connect:Amazon Connect|users:Agents on new platform"></ol><ul class="chips"><li>Cisco UCCX / UCCE</li><li>Webex Contact Center</li><li>SIP trunking · CUBE</li><li>CUCM · IMP · CCX</li><li>Microsoft Teams</li><li>Jabber · Variphy</li></ul></div>
+      <div class="card tech-group"><h3>Amazon Connect</h3><ol class="vflow" data-steps="chat:Customer call or chat|connect:Contact flow and IVR|users:Routed to agent|client:Agent desktop"></ol><ul class="chips"><li>Contact flows and IVR</li><li>Streams.js · Chat.js</li><li>ConnectQ.js</li><li>Cases and Tasks APIs</li><li>Contact Lens</li><li>Outbound Campaigns</li><li>Chime SDK (SMA)</li></ul></div>
+      <div class="card tech-group"><h3>AI and agentic</h3><ol class="vflow" data-steps="chat:Customer question|lex:Lex intent|bedrock:Bedrock agent|kendra:Knowledge search|users:Answer or handoff"></ol><ul class="chips"><li>Bedrock Agents</li><li>Multi-agent orchestration</li><li>RAG (Kendra/OpenSearch)</li><li>Amazon Lex</li><li>Amazon Q in Connect</li><li>SageMaker ML</li><li>Guardrails and session management</li></ul></div>
+      <div class="card tech-group"><h3>Serverless and integration</h3><ol class="vflow" data-steps="eventbridge:Event arrives|lambda:Lambda|step-functions:Step Functions|dynamodb:DynamoDB"></ol><ul class="chips"><li>Lambda (Node.js · Python)</li><li>EventBridge · SNS · SQS</li><li>API Gateway · DynamoDB</li><li>Step Functions</li><li>S3 · CloudWatch</li><li>REST APIs · WebSocket</li><li>React.js · AWS Amplify</li></ul></div>
+      <div class="card tech-group"><h3>CRM and enterprise</h3><ol class="vflow" data-steps="connect:Call arrives|lambda:CTI adapter|database:CRM screen pop|quick:Dashboard"></ol><ul class="chips"><li>Salesforce Service Cloud</li><li>ServiceNow</li><li>Microsoft Dynamics</li><li>CTI adapters</li><li>Webhook handlers</li><li>Real-time data sync</li><li>Power BI · QuickSight</li></ul></div>
+      <div class="card tech-group"><h3>IoT and industrial IoT</h3><ol class="vflow" data-steps="iot-sensor:Tracker or sensor|iot-core:IoT Core|iot-rule:IoT rule|location:Live map|alert:Alert"></ol><ul class="chips"><li>AWS IoT Core</li><li>IoT SiteWise · SiteWise Edge</li><li>IoT Greengrass</li><li>Amazon Location Service</li><li>IoT Device Defender</li><li>Trackers · E-seals · Sensors</li></ul></div>
+      <div class="card tech-group"><h3>Infrastructure and compliance</h3><ol class="vflow" data-steps="git:Code in Git|codepipeline:CI/CD pipeline|cloudformation:CloudFormation|cloudwatch:CloudWatch"></ol><ul class="chips"><li>CloudFormation</li><li>Terraform</li><li>AWS CDK</li><li>CI/CD pipelines</li><li>Multi-region DR</li><li>AWS Well-Architected</li><li>HIPAA · PCI DSS</li></ul></div>
+      <div class="card tech-group" style="grid-column: 1 / -1;"><h3>Legacy UC and telecom</h3><ol class="vflow" data-steps="server:Legacy PBX|:SIP trunk + CUBE|connect:Amazon Connect|users:Agents"></ol><ul class="chips"><li>Cisco UCCX / UCCE</li><li>Webex Contact Center</li><li>SIP trunking · CUBE</li><li>CUCM · IMP · CCX</li><li>Microsoft Teams</li><li>Jabber · Variphy</li></ul></div>
     </div>
   </div>
 </section>
