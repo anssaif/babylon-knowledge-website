@@ -278,7 +278,16 @@
   @keyframes flow { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }
   .flow .node { fill: #fff; stroke: #C9D2DE; stroke-width: 1.2; }
   .flow .hub { fill: var(--navy); }
-  .flow .hub-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-origin: 260px 60px; animation: ring 2.8s ease-out infinite; }
+  .flow .hub-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ring 2.8s ease-out infinite; }
+  .head-row { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: center; margin-bottom: 48px; }
+  .head-row .section-head { margin-bottom: 0; }
+  .flow-slot { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 18px 14px; }
+  section.alt .flow-slot { background: #fff; }
+  .flow-slot .flow { margin: 0; }
+  .flow .hub-box { fill: var(--navy); }
+  .flow .hub-box-ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ringbox 2.8s ease-out infinite; }
+  @keyframes ringbox { from { transform: scale(1); opacity: .7; } to { transform: scale(1.18, 1.45); opacity: 0; } }
+  @media (max-width: 960px) { .head-row { grid-template-columns: 1fr; gap: 24px; } .flow-slot { max-width: 440px; } }
   @keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
   .flow text { font-family: Inter, sans-serif; font-size: 13px; fill: var(--muted); }
   .flow .hub-t { fill: #fff; font-weight: 600; font-size: 13px; }
@@ -423,10 +432,13 @@
 <!-- CONTACT CENTERS -->
 <section id="contact-centers">
   <div class="wrap">
+    <div class="head-row">
     <div class="section-head">
       <div class="practice-tag">Contact centers and conversational AI</div>
       <h2>End-to-end Amazon Connect delivery</h2>
       <p>From architecture design to production deployment, we cover every layer of your contact center stack.</p>
+    </div>
+    <div class="flow-slot" data-in="Voice|Chat|SMS" data-hub="Amazon Connect" data-out="Resolved"></div>
     </div>
     <div class="grid-3">
       <div class="card"><h3>Custom contact control panel</h3><p>Agent desktop experiences built with Streams.js, Chat.js and ConnectQ.js: real-time AI suggestions, screen pop, queue metrics and call disposition workflows.</p></div>
@@ -442,10 +454,13 @@
 <!-- IOT -->
 <section id="iot" class="alt">
   <div class="wrap">
+    <div class="head-row">
     <div class="section-head">
       <div class="practice-tag">IoT and industrial IoT</div>
       <h2>Track, seal and monitor critical assets on AWS</h2>
       <p>We design and build IoT platforms on AWS for fleets, cargo and pipelines: GPS trackers, electronic seals and field sensors feeding AWS IoT Core, with live maps, automatic checks and instant alerts for your control room.</p>
+    </div>
+    <div class="flow-slot" data-in="Trackers|E-seals|Sensors" data-hub="AWS IoT Core" data-out="Alerts"></div>
     </div>
     <div class="grid-3">
       <div class="card"><h3>Fleet and tanker tracking</h3><p>Live position of every truck every 30 to 60 seconds over 4G, with satellite fallback and store-and-forward when coverage drops. Route corridors, depot and border geofences, stop and route-deviation alerts.</p></div>
@@ -461,10 +476,13 @@
 <!-- PUBLIC HEALTH -->
 <section id="public-health">
   <div class="wrap">
+    <div class="head-row">
     <div class="section-head">
       <div class="practice-tag">Public health data and epidemiology</div>
       <h2>Secure data, analysis and training for public health programs</h2>
       <p>We bring our AWS data and AI work to public health: helping health departments, research programs and Tribal, state and federal partners collect, analyze and act on surveillance data, with each organization keeping control of its own data. We work directly or as a teaming partner.</p>
+    </div>
+    <div class="flow-slot" data-in="Case reports|Lab results|Surveys" data-hub="Secure data hub" data-out="Dashboards"></div>
     </div>
     <div class="grid-3">
       <div class="card"><h3>Surveillance data pipelines</h3><p>Intake of case reports, laboratory results and other surveillance feeds, with automatic validation, common data definitions and data dictionaries, so data from different sites can be compared without pooling raw records.</p></div>
@@ -705,10 +723,25 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // draw a flow diagram (3 inputs -> hub -> output) in each service section
+  document.querySelectorAll('.flow-slot').forEach(function (slot) {
+    var ins = slot.getAttribute('data-in').split('|'), hub = slot.getAttribute('data-hub'), out = slot.getAttribute('data-out');
+    var ys = [25, 70, 115], s = '';
+    function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    ys.forEach(function (y) { s += '<path class="link" d="M108 ' + y + ' C150 ' + y + ' 145 70 170 70"/>'; });
+    s += '<path class="link" d="M290 70 L322 70"/>';
+    ys.forEach(function (y, i) { s += '<path class="pulse' + (i ? ' p' + (i + 1) : '') + '" d="M108 ' + y + ' C150 ' + y + ' 145 70 170 70 L322 70"/>'; });
+    ys.forEach(function (y, i) { s += '<circle class="node" cx="100" cy="' + y + '" r="8"/><text x="84" y="' + (y + 4) + '" text-anchor="end">' + esc(ins[i] || '') + '</text>'; });
+    s += '<rect class="hub-box-ring" x="170" y="50" width="120" height="40" rx="10"/>';
+    s += '<rect class="hub-box" x="170" y="50" width="120" height="40" rx="10"/><text class="hub-t" x="230" y="74" text-anchor="middle">' + esc(hub) + '</text>';
+    s += '<rect class="node" x="322" y="54" width="90" height="32" rx="7"/><text x="367" y="74" text-anchor="middle">' + esc(out) + '</text>';
+    slot.innerHTML = '<svg class="flow" viewBox="0 0 420 140" role="img" aria-label="' + esc(ins.join(', ') + ' flow into ' + hub + ' and produce ' + out) + '">' + s + '</svg>';
+  });
+
   // reveal on scroll, staggered within each grid
-  var groups = document.querySelectorAll('.section-head, .grid-3, .steps, .tech-groups, .gov-grid, .id-row, .stats, .sector-list, .cert-list, .about-grid, .contact-grid');
+  var groups = document.querySelectorAll('.section-head, .flow-slot, .grid-3, .steps, .tech-groups, .gov-grid, .id-row, .stats, .sector-list, .cert-list, .about-grid, .contact-grid');
   groups.forEach(function (g) {
-    var kids = g.matches('.section-head') ? [g] : Array.prototype.slice.call(g.children);
+    var kids = g.matches('.section-head, .flow-slot') ? [g] : Array.prototype.slice.call(g.children);
     var boxy = g.matches('.grid-3, .tech-groups, .gov-grid, .id-row, .steps');
     kids.forEach(function (k, i) {
       k.classList.add('reveal');
@@ -723,7 +756,7 @@
 
   // 3D tilt that follows the mouse, plus a soft spotlight
   if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.card, .result, .id-box, .hero-card').forEach(function (el) {
+    document.querySelectorAll('.card, .result, .id-box, .hero-card, .flow-slot').forEach(function (el) {
       el.classList.add('tilt');
       var max = el.classList.contains('hero-card') ? 4 : 7;
       el.addEventListener('mousemove', function (e) {
