@@ -15,7 +15,7 @@
 <meta property="og:url"         content="https://babylonknowledge.com/">
 <meta property="og:title"       content="Babylon Knowledge | AWS Cloud, Data & AI Solutions">
 <meta property="og:description" content="Secure cloud, data and AI solutions on AWS: Amazon Connect and GenAI contact centers, IoT tracking and monitoring, and public health data systems.">
-<meta property="og:image"       content="https://babylonknowledge.com/og-image.png">
+<meta property="og:image"       content="https://babylonknowledge.com/og-image-v2.png">
 <meta property="og:site_name"   content="Babylon Knowledge">
 <meta property="og:locale"      content="en_US">
 
@@ -23,7 +23,7 @@
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="Babylon Knowledge | AWS Cloud, Data & AI Solutions">
 <meta name="twitter:description" content="Secure cloud, data and AI solutions on AWS for government and enterprise.">
-<meta name="twitter:image"       content="https://babylonknowledge.com/og-image.png">
+<meta name="twitter:image"       content="https://babylonknowledge.com/og-image-v2.png">
 
 <!-- ── ADDITIONAL SEO ── -->
 <meta name="author"       content="Ali Alex Nssaif">
@@ -44,7 +44,7 @@
   "@type": "ProfessionalService",
   "name": "Babylon Knowledge",
   "url": "https://babylonknowledge.com",
-  "logo": "https://babylonknowledge.com/og-image.png",
+  "logo": "https://babylonknowledge.com/og-image-v2.png",
   "description": "Secure cloud, data and AI solutions on AWS: Amazon Connect and AI contact centers (custom CCP development, Bedrock AI agents, CRM integration, HIPAA-compliant deployments), IoT tracking and monitoring, and public health data systems.",
   "founder": {
     "@type": "Person",
@@ -166,6 +166,12 @@
   .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
   section.alt .card { background: #fff; }
   .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  .card-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: var(--blue-soft); margin-bottom: 16px; transition: background .25s, transform .25s; }
+  .card-ic svg { width: 22px; height: 22px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s; }
+  .card:hover .card-ic { background: var(--navy); transform: translateY(-2px); }
+  .card:hover .card-ic svg { stroke: #fff; }
+  .sector-list li { display: inline-flex; align-items: center; gap: 8px; }
+  .sec-ic { width: 16px; height: 16px; fill: none; stroke: var(--blue); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .card p { font-size: 15px; }
   .card .num { font-size: 13px; font-weight: 600; color: var(--accent-dark); margin-bottom: 12px; display: block; }
 
@@ -237,12 +243,25 @@
   textarea { min-height: 120px; resize: vertical; }
   .submit-btn { margin-top: 20px; width: 100%; justify-content: center; }
   .form-status { font-size: 14px; margin-top: 12px; }
+  .form-privacy { font-size: 13px; color: var(--muted); margin-top: 6px; }
   .form-status.ok { color: #166534; }
   .form-status.err { color: #B42318; }
 
   footer { background: var(--bg-alt); color: var(--muted); border-top: 1px solid var(--line); padding: 40px 0; font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-  footer a { color: var(--navy); margin-left: 20px; }
+  footer { padding: 56px 0 28px; }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1.2fr; gap: 32px; }
+  .foot-brand .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 17px; margin-bottom: 12px; }
+  .foot-brand p { font-size: 14px; color: var(--muted); max-width: 300px; margin-bottom: 14px; }
+  .foot-social { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: #fff; border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+  .foot-social:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .foot-social svg { width: 18px; height: 18px; fill: none; stroke: var(--navy); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .foot-col h4 { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); margin-bottom: 14px; }
+  .foot-col a, .foot-col span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 9px; text-decoration: none; }
+  .foot-col a:hover { color: var(--blue); }
+  .foot-col a { overflow-wrap: anywhere; }
+  .foot-bottom { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; font-size: 13px; }
+  .foot-bottom a { color: var(--navy); }
+  .foot-tm { max-width: 640px; font-size: 12px; color: var(--muted); }
 
   /* ── motion and interaction ── */
   .nav { transition: box-shadow .25s; }
@@ -483,7 +502,8 @@
     section { padding: 68px 0; }
     .grid-3, .tech-groups, .gov-grid, .form-row { grid-template-columns: 1fr; }
     .stats { gap: 18px; }
-    footer a { margin: 0 16px 0 0; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .foot-brand { grid-column: 1 / -1; }
   }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -592,7 +612,7 @@
   <div class="wrap">
     <p>Amazon Connect and GenAI contact centers deployed by our principal, directly and through partner engagements, across these sectors. Client references are available on request.</p>
     <ul class="sector-list">
-      <li>County government</li><li>Military installations</li><li>Healthcare payor</li><li>Healthcare providers</li><li>Financial services</li><li>Retail (1,000+ locations)</li><li>Travel</li><li>Telecom</li>
+      <li data-icon="building">County government</li><li data-icon="flag">Military installations</li><li data-icon="shieldplus">Healthcare payor</li><li data-icon="heart">Healthcare providers</li><li data-icon="bank">Financial services</li><li data-icon="bag">Retail (1,000+ locations)</li><li data-icon="globe">Travel</li><li data-icon="antenna">Telecom</li>
     </ul>
   </div>
 </div>
@@ -610,12 +630,12 @@
     <div class="flow-slot" data-hub-icon="connect" data-in="Voice|Chat|SMS" data-hub="Amazon Connect" data-out="Resolved"></div>
     </div>
     <div class="grid-3">
-      <div class="card"><h3>Custom contact control panel</h3><p>Agent desktop experiences built with Streams.js, Chat.js and ConnectQ.js: real-time AI suggestions, screen pop, queue metrics and call disposition workflows.</p></div>
-      <div class="card"><h3>AI self-service agents</h3><p>Inbound and outbound AI agents using Bedrock Agents, multi-agent orchestration, RAG pipelines (Kendra/OpenSearch) and guardrails, with escalation to live agents.</p></div>
-      <div class="card"><h3>Chime SDK IVR-as-a-Service</h3><p>Serverless, programmable voice IVR using AWS Chime SDK SIP Media Applications, replacing legacy PBX IVR with per-minute billing and elastic scalability.</p></div>
-      <div class="card"><h3>CRM integration</h3><p>Bi-directional, real-time integration between Amazon Connect and Salesforce, ServiceNow or Microsoft Dynamics: click-to-dial, call logging and instant screen pop.</p></div>
-      <div class="card"><h3>Analytics and quality monitoring</h3><p>Contact Lens integration, real-time sentiment analysis, QuickSight dashboards, agent performance evaluation and automated quality workflow triggers.</p></div>
-      <div class="card"><h3>Healthcare and regulated industries</h3><p>HIPAA-compliant Amazon Connect deployments for healthcare payor environments: member eligibility and benefits, claims status, prior authorization IVR flows and dedicated queue routing.</p></div>
+      <div class="card" data-icon="desktop"><h3>Custom contact control panel</h3><p>Agent desktops built with Streams.js, Chat.js and ConnectQ.js, with real-time AI suggestions and screen pop.</p></div>
+      <div class="card" data-icon="bot"><h3>AI self-service agents</h3><p>Bedrock agents with RAG and guardrails that answer customers and hand off to live agents with full context.</p></div>
+      <div class="card" data-icon="voice"><h3>Chime SDK IVR-as-a-Service</h3><p>Serverless voice IVR on Chime SDK that replaces legacy PBX IVR, with per-minute billing and elastic scale.</p></div>
+      <div class="card" data-icon="sync"><h3>CRM integration</h3><p>Real-time Amazon Connect integration with Salesforce, ServiceNow or Dynamics: click-to-dial, call logging, screen pop.</p></div>
+      <div class="card" data-icon="chart"><h3>Analytics and quality monitoring</h3><p>Contact Lens, sentiment analysis and QuickSight dashboards for agent performance and quality workflows.</p></div>
+      <div class="card" data-icon="shieldplus"><h3>Healthcare and regulated industries</h3><p>HIPAA-compliant deployments for healthcare payors: eligibility, claims status and prior authorization flows.</p></div>
     </div>
   </div>
 </section>
@@ -632,12 +652,12 @@
     <div class="flow-slot" data-hub-icon="iot-core" data-in="Trackers|E-seals|Sensors" data-hub="AWS IoT Core" data-out="Alerts"></div>
     </div>
     <div class="grid-3">
-      <div class="card"><h3>Fleet and tanker tracking</h3><p>Live position of every truck every 30 to 60 seconds over 4G, with satellite fallback and store-and-forward when coverage drops. Route corridors, depot and border geofences, stop and route-deviation alerts.</p></div>
-      <div class="card"><h3>Electronic seals and cargo integrity</h3><p>RFID and GPS e-seals on hatches and valves, plus tank level and temperature sensors. Any seal opened outside an authorized point raises a critical alert with time and location.</p></div>
-      <div class="card"><h3>Pipeline monitoring and SCADA</h3><p>Flow meters, pressure sensors and existing SCADA connected to the cloud through edge gateways. Asset models and input–output balances support leak detection across pumping and metering stations.</p></div>
-      <div class="card"><h3>Digital trip records and reconciliation</h3><p>Mobile app that photographs and reads paper documents, scans barcodes and QR codes, and works offline. Weights, volumes and seal numbers are cross-checked automatically from loading to discharge.</p></div>
-      <div class="card"><h3>Control room dashboards and alerts</h3><p>Live map of every asset, alert queues for operators, and partner portals. Critical alerts can trigger automated calls and SMS through Amazon Connect, so the right person hears about it in seconds.</p></div>
-      <div class="card"><h3>Secure device fleet management</h3><p>A certificate per device, so every reading is traceable to its source. Encryption, audit trail, write-once evidence storage and device health monitoring, hosted in the AWS region your data rules require.</p></div>
+      <div class="card" data-icon="truck"><h3>Fleet and tanker tracking</h3><p>Live truck positions every 30 to 60 seconds, with satellite fallback, geofences and route-deviation alerts.</p></div>
+      <div class="card" data-icon="lock"><h3>Electronic seals and cargo integrity</h3><p>RFID and GPS e-seals plus tank sensors. A seal opened outside an authorized point raises a critical alert.</p></div>
+      <div class="card" data-icon="gauge"><h3>Pipeline monitoring and SCADA</h3><p>Flow meters, pressure sensors and existing SCADA connected through edge gateways to support leak detection.</p></div>
+      <div class="card" data-icon="scan"><h3>Digital trip records and reconciliation</h3><p>A mobile app that reads documents and barcodes offline, then cross-checks weights, volumes and seal numbers.</p></div>
+      <div class="card" data-icon="map"><h3>Control room dashboards and alerts</h3><p>A live map of every asset and operator alert queues, with automated calls and SMS for critical alerts.</p></div>
+      <div class="card" data-icon="chip"><h3>Secure device fleet management</h3><p>A certificate per device, encryption, audit trail and write-once evidence storage in the AWS region you need.</p></div>
     </div>
   </div>
 </section>
@@ -654,12 +674,12 @@
     <div class="flow-slot" data-hub-icon="s3" data-in="Case reports|Lab results|Surveys" data-hub="Secure data hub" data-out="Dashboards"></div>
     </div>
     <div class="grid-3">
-      <div class="card"><h3>Surveillance data pipelines</h3><p>Intake of case reports, laboratory results and other surveillance feeds, with automatic validation, common data definitions and data dictionaries, so data from different sites can be compared without pooling raw records.</p></div>
-      <div class="card"><h3>Epidemiologic analysis and dashboards</h3><p>Reproducible analysis in R with documented, version-controlled code, plus outbreak, trend and program dashboards built on approved, aggregate data and matched to the tools your team already uses.</p></div>
-      <div class="card"><h3>Research data management</h3><p>Study data collection tools, quality checks, data management plans and data use agreements. Designed to respect data sovereignty: analysis tools go to the data, and nothing is shared without the owner's approval.</p></div>
-      <div class="card"><h3>Training and capacity building</h3><p>Reusable training for public health staff, from data collection and management to analysis and visualization: live workshops, webinars, self-paced modules and train-the-trainer programs, plus one-on-one methods mentoring.</p></div>
-      <div class="card"><h3>Public health hotlines and AI assistants</h3><p>Phone, chat and SMS intake for public health hotlines on Amazon Connect, with AI assistants that answer only from approved guidance documents and hand off to staff when needed.</p></div>
-      <div class="card"><h3>Privacy and security by design</h3><p>Encryption in transit and at rest, role-based access, multi-factor sign-in and full audit logging, built on FedRAMP-authorized AWS services and HIPAA-aligned delivery practices.</p></div>
+      <div class="card" data-icon="database"><h3>Surveillance data pipelines</h3><p>Intake and validation of case reports and lab results, with common data definitions and no pooling of raw records.</p></div>
+      <div class="card" data-icon="trend"><h3>Epidemiologic analysis and dashboards</h3><p>Reproducible analysis in R, plus outbreak, trend and program dashboards built on approved, aggregate data.</p></div>
+      <div class="card" data-icon="folder"><h3>Research data management</h3><p>Data collection tools, quality checks, data management plans and data use agreements that respect data sovereignty.</p></div>
+      <div class="card" data-icon="cap"><h3>Training and capacity building</h3><p>Workshops, webinars, self-paced modules and mentoring on data collection, management, analysis and visualization.</p></div>
+      <div class="card" data-icon="headset"><h3>Public health hotlines and AI assistants</h3><p>Phone, chat and SMS hotlines on Amazon Connect, with AI assistants that answer only from approved guidance.</p></div>
+      <div class="card" data-icon="shieldcheck"><h3>Privacy and security by design</h3><p>Encryption, role-based access, multi-factor sign-in and audit logging on FedRAMP-authorized AWS services.</p></div>
     </div>
   </div>
 </section>
@@ -858,20 +878,52 @@
       <textarea id="message" name="message" required placeholder="Describe your environment, what you're trying to achieve, and your rough timeline"></textarea>
       <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">Send message <span class="arrow">&rarr;</span></button>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      <p class="form-privacy">We use your details only to reply to you. See our <a href="/privacy.html">privacy notice</a>.</p>
     </form>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <p>© 2026 Babylon Knowledge LLC · Mission Viejo, CA · UEI WGQAXJ7USMG1 · CAGE 26HZ2</p>
-    <nav aria-label="Footer">
-      <a href="#contact-centers">Contact centers</a>
-      <a href="#iot">IoT</a>
-      <a href="#public-health">Public health</a>
-      <a href="#govcon">Government</a>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="brand" aria-label="Babylon Knowledge home">
+        <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0B1F3A"/><line x1="13" y1="9" x2="13" y2="39" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13 9 Q28 9 28 16.5 Q28 24 13 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13 24 Q31 24 31 31.5 Q31 39 13 39" fill="none" stroke="#D9731A" stroke-width="2.6" stroke-linecap="round"/></svg>
+        Babylon Knowledge
+      </a>
+      <p>Secure cloud, data and AI solutions on AWS for government and enterprise: contact centers, IoT and public health data.</p>
+      <a class="foot-social" href="https://linkedin.com/in/ali-alex-nssaif-b2488a2b2" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M12 10.5V16"/></svg></a>
+    </div>
+    <nav class="foot-col" aria-label="Solutions">
+      <h4>Solutions</h4>
+      <a href="#contact-centers">Contact centers and AI</a>
+      <a href="#iot">IoT and tracking</a>
+      <a href="#public-health">Public health data</a>
+      <a href="#technology">Technology</a>
+    </nav>
+    <nav class="foot-col" aria-label="Company">
+      <h4>Company</h4>
+      <a href="#results">Results</a>
+      <a href="#process">How we work</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
+    <div class="foot-col">
+      <h4>Government</h4>
+      <span>UEI WGQAXJ7USMG1</span>
+      <span>CAGE 26HZ2</span>
+      <span>Primary NAICS 541512</span>
+      <a href="/babylon-knowledge-capability-statement.pdf" target="_blank" rel="noopener">Capability statement (PDF)</a>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <a href="mailto:info@babylonknowledge.com">info@babylonknowledge.com</a>
+      <a href="tel:+12132076505">(213) 207-6505</a>
+      <span>Mission Viejo, California</span>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© 2026 Babylon Knowledge LLC. All rights reserved. · <a href="/privacy.html">Privacy notice</a></p>
+    <p class="foot-tm">Amazon Web Services, AWS, Amazon Connect and related marks and icons are trademarks of Amazon.com, Inc. or its affiliates. Babylon Knowledge LLC is an independent company and is not affiliated with or endorsed by Amazon. Other product names are trademarks of their respective owners.</p>
   </div>
 </footer>
 
@@ -1123,6 +1175,44 @@
     card.appendChild(hint);
     card.addEventListener('click', function () { openModal(card); });
     card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } });
+  });
+
+  // simple line icons for service cards and sector pills (data-icon="name")
+  var LINE = {
+    desktop: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    bot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9 13h.01M15 13h.01M9.5 16h5"/><circle cx="12" cy="3.5" r="1"/>',
+    voice: '<path d="M12 4v16M8 8v8M16 8v8M4 11v2M20 11v2"/>',
+    sync: '<path d="M20 9a8 8 0 00-14.6-3M4 3.5V7h3.5M4 15a8 8 0 0014.6 3M20 20.5V17h-3.5"/>',
+    chart: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
+    shieldplus: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 9v6M9 12h6"/>',
+    shieldcheck: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3M12 15v2"/>',
+    gauge: '<path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1"/>',
+    scan: '<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 9v6M11 9v6M14 9v6M16.5 9v6"/>',
+    map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    chip: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+    database: '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>',
+    trend: '<path d="M3 20h18M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/>',
+    folder: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 13l2 2 4-4"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v5"/>',
+    headset: '<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1.5 2-4 2h-2"/>',
+    building: '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
+    flag: '<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+    bank: '<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+    bag: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9z"/>',
+    antenna: '<path d="M12 10v11M8 21h8"/><circle cx="12" cy="8" r="2"/><path d="M7.5 3.5a6.5 6.5 0 000 9M16.5 3.5a6.5 6.5 0 010 9"/>'
+  };
+  document.querySelectorAll('.card[data-icon]').forEach(function (c) {
+    var p = LINE[c.getAttribute('data-icon')]; if (!p) return;
+    var s = document.createElement('span'); s.className = 'card-ic'; s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<svg viewBox="0 0 24 24">' + p + '</svg>'; c.insertBefore(s, c.firstChild);
+  });
+  document.querySelectorAll('.sector-list li[data-icon]').forEach(function (li) {
+    var p = LINE[li.getAttribute('data-icon')]; if (!p) return;
+    li.insertAdjacentHTML('afterbegin', '<svg class="sec-ic" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>');
   });
 
   // sample public health dashboard (made-up numbers, clearly labeled) opened from the analysis card
