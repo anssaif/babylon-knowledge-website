@@ -460,7 +460,7 @@
       <h2>End-to-end Amazon Connect delivery</h2>
       <p>From architecture design to production deployment, we cover every layer of your contact center stack.</p>
     </div>
-    <div class="flow-slot" data-in="Voice|Chat|SMS" data-hub="Amazon Connect" data-out="Resolved"></div>
+    <div class="flow-slot" data-hub-icon="connect" data-in="Voice|Chat|SMS" data-hub="Amazon Connect" data-out="Resolved"></div>
     </div>
     <div class="grid-3">
       <div class="card"><h3>Custom contact control panel</h3><p>Agent desktop experiences built with Streams.js, Chat.js and ConnectQ.js: real-time AI suggestions, screen pop, queue metrics and call disposition workflows.</p></div>
@@ -482,7 +482,7 @@
       <h2>Track, seal and monitor critical assets on AWS</h2>
       <p>We design and build IoT platforms on AWS for fleets, cargo and pipelines: GPS trackers, electronic seals and field sensors feeding AWS IoT Core, with live maps, automatic checks and instant alerts for your control room.</p>
     </div>
-    <div class="flow-slot" data-in="Trackers|E-seals|Sensors" data-hub="AWS IoT Core" data-out="Alerts"></div>
+    <div class="flow-slot" data-hub-icon="iot-core" data-in="Trackers|E-seals|Sensors" data-hub="AWS IoT Core" data-out="Alerts"></div>
     </div>
     <div class="grid-3">
       <div class="card"><h3>Fleet and tanker tracking</h3><p>Live position of every truck every 30 to 60 seconds over 4G, with satellite fallback and store-and-forward when coverage drops. Route corridors, depot and border geofences, stop and route-deviation alerts.</p></div>
@@ -504,7 +504,7 @@
       <h2>Secure data, analysis and training for public health programs</h2>
       <p>We bring our AWS data and AI work to public health: helping health departments, research programs and Tribal, state and federal partners collect, analyze and act on surveillance data, with each organization keeping control of its own data. We work directly or as a teaming partner.</p>
     </div>
-    <div class="flow-slot" data-in="Case reports|Lab results|Surveys" data-hub="Secure data hub" data-out="Dashboards"></div>
+    <div class="flow-slot" data-hub-icon="s3" data-in="Case reports|Lab results|Surveys" data-hub="Secure data hub" data-out="Dashboards"></div>
     </div>
     <div class="grid-3">
       <div class="card"><h3>Surveillance data pipelines</h3><p>Intake of case reports, laboratory results and other surveillance feeds, with automatic validation, common data definitions and data dictionaries, so data from different sites can be compared without pooling raw records.</p></div>
@@ -563,9 +563,9 @@
       <p>We work across every layer, from contact flow design and AI orchestration to IoT, data pipelines and infrastructure as code.</p>
     </div>
     <div class="chain-slot stack-flows">
-      <div class="stack-row"><span class="stack-label">Contact centers</span><div data-chain="Voice and chat|Amazon Connect|Bedrock AI agent|Lambda + APIs|CRM update"></div></div>
-      <div class="stack-row"><span class="stack-label">IoT monitoring</span><div data-offset="1.3" data-chain="Trackers and seals|AWS IoT Core|Rules + Lambda|Location Service|Control room alert"></div></div>
-      <div class="stack-row"><span class="stack-label">Public health data</span><div data-offset="2.6" data-chain="Case and lab feeds|Validation|S3 data lake|Analysis in R|Dashboards"></div></div>
+      <div class="stack-row"><span class="stack-label">Contact centers</span><div data-icons="chat|connect|bedrock|lambda|database" data-chain="Voice and chat|Amazon Connect|Bedrock AI agent|Lambda + APIs|CRM update"></div></div>
+      <div class="stack-row"><span class="stack-label">IoT monitoring</span><div data-offset="1.3" data-icons="iot-sensor|iot-core|iot-rule|location|alert" data-chain="Trackers and seals|AWS IoT Core|Rules + Lambda|Location Service|Control room alert"></div></div>
+      <div class="stack-row"><span class="stack-label">Public health data</span><div data-offset="2.6" data-icons="documents|lambda|s3|client|quick" data-chain="Case and lab feeds|Validation|S3 data lake|Analysis in R|Dashboards"></div></div>
     </div>
     <div class="tech-groups">
       <div class="card tech-group"><h3>Amazon Connect</h3><ul class="chips"><li>Contact flows and IVR</li><li>Streams.js · Chat.js</li><li>ConnectQ.js</li><li>Cases and Tasks APIs</li><li>Contact Lens</li><li>Outbound Campaigns</li><li>Chime SDK (SMA)</li></ul></div>
@@ -753,15 +753,18 @@
 
   // draw a flow diagram (3 inputs -> hub -> output) in each service section
   document.querySelectorAll('.flow-slot').forEach(function (slot) {
-    var ins = slot.getAttribute('data-in').split('|'), hub = slot.getAttribute('data-hub'), out = slot.getAttribute('data-out');
+    var ins = slot.getAttribute('data-in').split('|'), hub = slot.getAttribute('data-hub'), out = slot.getAttribute('data-out'), hubIcon = slot.getAttribute('data-hub-icon');
     var ys = [25, 70, 115], s = '';
     function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     ys.forEach(function (y) { s += '<path class="link" d="M108 ' + y + ' C150 ' + y + ' 145 70 170 70"/>'; });
     s += '<path class="link" d="M290 70 L322 70"/>';
     ys.forEach(function (y, i) { s += '<path class="pulse' + (i ? ' p' + (i + 1) : '') + '" d="M108 ' + y + ' C150 ' + y + ' 145 70 170 70 L322 70"/>'; });
     ys.forEach(function (y, i) { s += '<circle class="node" cx="100" cy="' + y + '" r="8"/><text x="84" y="' + (y + 4) + '" text-anchor="end">' + esc(ins[i] || '') + '</text>'; });
-    s += '<rect class="hub-box-ring" x="170" y="50" width="120" height="40" rx="10"/>';
-    s += '<rect class="hub-box" x="170" y="50" width="120" height="40" rx="10"/><text class="hub-t" x="230" y="74" text-anchor="middle">' + esc(hub) + '</text>';
+    var hy = hubIcon ? 38 : 50, hh = hubIcon ? 64 : 40;
+    s += '<rect class="hub-box-ring" x="170" y="' + hy + '" width="120" height="' + hh + '" rx="10"/>';
+    s += '<rect class="hub-box" x="170" y="' + hy + '" width="120" height="' + hh + '" rx="10"/>';
+    if (hubIcon) s += '<rect x="215" y="44" width="30" height="30" rx="6" fill="#fff"/><image href="/img/aws/' + esc(hubIcon) + '.svg" x="218" y="47" width="24" height="24"/>';
+    s += '<text class="hub-t" x="230" y="' + (hubIcon ? 92 : 74) + '" text-anchor="middle">' + esc(hub) + '</text>';
     s += '<rect class="node" x="322" y="54" width="90" height="32" rx="7"/><text x="367" y="74" text-anchor="middle">' + esc(out) + '</text>';
     slot.innerHTML = '<svg class="flow" viewBox="0 0 420 140" role="img" aria-label="' + esc(ins.join(', ') + ' flow into ' + hub + ' and produce ' + out) + '">' + s + '</svg>';
   });
@@ -770,12 +773,14 @@
   // data-chain="A|B|C"; add data-vertical for a stacked version.
   document.querySelectorAll('[data-chain]').forEach(function (slot) {
     var steps = slot.getAttribute('data-chain').split('|'), n = steps.length, vert = slot.hasAttribute('data-vertical');
-    var cycle = n * 0.8, s = '', vb, line, len, off = parseFloat(slot.getAttribute('data-offset') || 0);
+    var cycle = n * 0.8, s = '', vb, line, len, off = parseFloat(slot.getAttribute('data-offset') || 0), icons = (slot.getAttribute('data-icons') || '').split('|');
     function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function box(x, y, w, h, t, i) {
+      var ic = icons[i], img = '', ty = y + h / 2 + 5;
+      if (ic) { img = '<image href="/img/aws/' + esc(ic) + '.svg" x="' + (x + w / 2 - 14) + '" y="' + (y + 8) + '" width="28" height="28"/>'; ty = y + h - 12; }
       return '<g class="chain-step" style="animation-duration:' + cycle + 's;animation-delay:' + (i * 0.8 + off) + 's">' +
         '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9"/>' +
-        '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle">' + esc(t) + '</text></g>';
+        img + '<text x="' + (x + w / 2) + '" y="' + ty + '" text-anchor="middle">' + esc(t) + '</text></g>';
     }
     if (vert) {
       var w = 230, h = 40, gap = 16, x0 = 30;
@@ -788,11 +793,11 @@
         s += box(x0, y, w, h, t, i) + '<text class="chain-n" x="12" y="' + (y + h / 2 + 4) + '" text-anchor="middle">' + (i + 1) + '</text>';
       });
     } else {
-      var bw = 132, bh = 42, g = 22, cy = 24;
+      var bw = 132, bh = icons[0] ? 70 : 42, g = 22, cy = bh / 2 + 3;
       var total = n * bw + (n - 1) * g;
       len = total - bw;
       line = 'M' + (bw / 2) + ' ' + cy + ' L' + (total - bw / 2) + ' ' + cy;
-      vb = '0 0 ' + total + ' 48';
+      vb = '0 0 ' + total + ' ' + (bh + 6);
       s += '<path class="link" d="' + line + '"/><path class="chain-pulse" style="--len:' + len + ';animation-duration:' + cycle + 's;animation-delay:' + off + 's" d="' + line + '"/>';
       steps.forEach(function (t, i) { s += box(i * (bw + g) + 1, cy - bh / 2, bw - 2, bh, t, i); });
     }
