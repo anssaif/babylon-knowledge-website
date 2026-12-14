@@ -223,8 +223,12 @@
   /* contact */
   .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
   .contact-links { list-style: none; margin-top: 24px; }
-  .contact-links li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .contact-links li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15.5px; display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: center; }
   .contact-links li span { display: block; font-size: 13px; color: var(--muted); }
+  .contact-links .ci { grid-row: span 2; width: 40px; height: 40px; border-radius: 10px; background: var(--blue-soft); display: grid; place-items: center; transition: transform .25s, background .25s; }
+  .contact-links .ci svg { width: 20px; height: 20px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-links li:hover .ci { transform: scale(1.08); background: #DCE9F8; }
+  .chain .chain-ic-bg { fill: var(--blue-soft); }
   form { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 30px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   label { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin: 14px 0 6px; }
@@ -815,12 +819,12 @@
       <div class="eyebrow">Contact</div>
       <h2 style="font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:14px;">Start a conversation</h2>
       <p>Tell us about your contact center, IoT or public health data project. We'll respond within one business day.</p>
-      <div class="chain-slot" data-vertical data-chain="You send your message|We review your needs|We reply within 1 business day|Scoping call and next steps"></div>
+      <div class="chain-slot" data-vertical data-chain="You send your message|We review your needs|We reply within 1 business day|Scoping call and next steps" data-icons="email|documents|chat|phone"></div>
       <ul class="contact-links">
-        <li><span>Email</span><a href="mailto:info@babylonknowledge.com">info@babylonknowledge.com</a></li>
-        <li><span>Phone</span><a href="tel:+12132076505">(213) 207-6505</a></li>
-        <li><span>LinkedIn</span><a href="https://linkedin.com/in/ali-alex-nssaif-b2488a2b2" target="_blank" rel="noopener">Ali (Alex) Nssaif</a></li>
-        <li><span>Location</span>Mission Viejo, California</li>
+        <li><i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><span>Email</span><a href="mailto:info@babylonknowledge.com">info@babylonknowledge.com</a></li>
+        <li><i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 4.2l-3 .6c-1 .2-1.6 1.2-1.4 2.2 1.6 7.1 7.2 12.7 14.3 14.3 1 .2 2-.4 2.2-1.4l.6-3c.1-.6-.2-1.2-.7-1.4l-3.6-1.6c-.5-.2-1.1-.1-1.5.4l-1.3 1.6c-2.5-1.2-4.5-3.2-5.7-5.7l1.6-1.3c.5-.4.6-1 .4-1.5L10 4.9c-.3-.5-.8-.8-1.4-.7z"/></svg></i><span>Phone</span><a href="tel:+12132076505">(213) 207-6505</a></li>
+        <li><i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M12 10.5V16"/></svg></i><span>LinkedIn</span><a href="https://linkedin.com/in/ali-alex-nssaif-b2488a2b2" target="_blank" rel="noopener">Ali (Alex) Nssaif</a></li>
+        <li><i class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></i><span>Location</span>Mission Viejo, California</li>
       </ul>
     </div>
     <form id="contactForm" action="https://formspree.io/f/mjygoapg" method="POST" onsubmit="handleSubmit(event)">
@@ -912,13 +916,15 @@
     function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function box(x, y, w, h, t, i) {
       var ic = icons[i], img = '', ty = y + h / 2 + 5;
-      if (ic) { img = '<image href="/img/aws/' + esc(ic) + '.svg" x="' + (x + w / 2 - 14) + '" y="' + (y + 8) + '" width="28" height="28"/>'; ty = y + h - 12; }
+      var tx = x + w / 2, anchor = 'middle';
+      if (ic && vert) { img = '<circle class="chain-ic-bg" cx="' + (x + 26) + '" cy="' + (y + h / 2) + '" r="17"/><image href="/img/aws/' + esc(ic) + '.svg" x="' + (x + 14) + '" y="' + (y + h / 2 - 12) + '" width="24" height="24"/>'; tx = x + 52; anchor = 'start'; }
+      else if (ic) { img = '<image href="/img/aws/' + esc(ic) + '.svg" x="' + (x + w / 2 - 14) + '" y="' + (y + 8) + '" width="28" height="28"/>'; ty = y + h - 12; }
       return '<g class="chain-step" style="animation-duration:' + cycle + 's;animation-delay:' + (i * 0.8 + off) + 's">' +
         '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9"/>' +
-        img + '<text x="' + (x + w / 2) + '" y="' + ty + '" text-anchor="middle">' + esc(t) + '</text></g>';
+        img + '<text x="' + tx + '" y="' + ty + '" text-anchor="' + anchor + '">' + esc(t) + '</text></g>';
     }
     if (vert) {
-      var w = 230, h = 40, gap = 16, x0 = 30;
+      var w = 268, h = icons[0] ? 50 : 40, gap = 14, x0 = 30;
       len = (n - 1) * (h + gap);
       line = 'M' + (x0 + w / 2) + ' ' + (h / 2 + 2) + ' L' + (x0 + w / 2) + ' ' + (h / 2 + 2 + len);
       vb = '0 0 ' + (x0 + w + 4) + ' ' + (n * h + (n - 1) * gap + 4);
