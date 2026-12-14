@@ -365,6 +365,33 @@
   .xref-link em { font-style: normal; font-weight: 600; color: var(--blue); }
   .modal-chips li.match { background: var(--blue-soft); border-color: var(--blue); color: var(--navy); font-weight: 600; }
   .modal.swap { animation: swapin .35s ease; }
+  /* branching expanded flow (overrides the earlier single-line version) */
+  .bigflow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 34px; position: relative; margin-bottom: 26px; list-style: none; }
+  .bigflow::before, .bigflow::after { content: none; display: none; }
+  .bigflow svg.links { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 0; }
+  .bigflow .lk { fill: none; stroke: #D5DDE7; stroke-width: 1.5; }
+  .bigflow .lp { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 8 100; stroke-dashoffset: 8; animation: lpflow 2.6s linear infinite; }
+  @keyframes lpflow { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -100; } }
+  .stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: stretch; text-align: center; padding: 10px 8px 14px; border-radius: 14px; border: 1px solid transparent; animation-name: biglit; animation-iteration-count: infinite; animation-timing-function: ease; }
+  .stage .stage-t { display: block; font-size: 15px; color: var(--ink); margin: 2px 0 12px; min-height: 2.4em; }
+  .bnodes { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: calc(var(--rows, 1) * 54px); margin-bottom: 12px; }
+  .bnode { display: flex; align-items: center; gap: 9px; width: 100%; font: inherit; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px; cursor: pointer; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .bnode:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(11,31,58,0.08); }
+  .bnode.selected { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 4px rgba(31,95,173,0.14); }
+  .bnode:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .bn-ic { width: 32px; height: 32px; flex: none; display: grid; place-items: center; }
+  .bn-ic img { width: 30px; height: 30px; display: block; }
+  .bn-ic.dot::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #C9D2DE; }
+  .bn-l { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .stage p { font-size: 13.5px; line-height: 1.5; margin-top: auto; }
+  @media (max-width: 820px) {
+    .bigflow { grid-auto-flow: row; gap: 14px; }
+    .bigflow svg.links { display: none; }
+    .stage { border-color: var(--line); text-align: left; }
+    .bnodes { min-height: 0; flex-direction: row; flex-wrap: wrap; }
+    .bnode { width: auto; }
+  }
+
   /* sample dashboard */
   .clickable { cursor: pointer; }
   .flow-slot.clickable .open-hint { display: block; text-align: center; margin-top: 8px; }
@@ -923,109 +950,144 @@
   });
 
   // click a technology card to open a large view of its flow, with what happens at each step
-  var DETAILS = {
-    'Amazon Connect': { intro: 'How a customer contact moves through Amazon Connect, from the first ring to the agent’s screen.', steps: [
-      'Customers reach you by phone, web chat or SMS. Every contact enters one Amazon Connect instance.',
-      'Contact flows greet the customer, collect input, check business hours and look up data with Lambda.',
-      'Routing profiles and queues send the contact to the agent with the right skills, or offer a callback.',
-      'A custom agent desktop built with Streams.js shows customer details, call controls and AI suggestions on one screen.'] },
-    'AI and agentic': { intro: 'How an AI self-service agent answers a question, grounded in your own content, with a person always one step away.', steps: [
-      'The customer asks a question in plain language, by voice or chat.',
-      'Amazon Lex works out what the customer wants and collects any details it needs.',
-      'A Bedrock agent plans the steps, calls approved APIs and applies guardrails such as topic limits and PII redaction.',
-      'Retrieval-augmented generation finds the answer in your own policies and FAQs, using Kendra or OpenSearch.',
-      'The customer gets the answer. If the agent is unsure, or the customer asks, it hands off to a live agent with the full context.'] },
-    'Serverless and integration': { intro: 'How events become automated work, with no servers to manage.', steps: [
-      'EventBridge receives events from Amazon Connect, your CRM or your apps and routes them by rule.',
-      'Lambda runs the business logic in Node.js or Python and scales automatically.',
-      'Step Functions runs multi-step workflows with retries, error handling and branching.',
-      'DynamoDB stores customer profiles, session state and contact history with low latency.'] },
-    'CRM and enterprise': { intro: 'How a call and your CRM stay in sync in real time.', steps: [
-      'Amazon Connect receives the contact and the caller’s number.',
-      'A CTI adapter or Lambda function looks up the caller in Salesforce, ServiceNow or Microsoft Dynamics.',
-      'The customer record opens on the agent’s screen, and the call and its outcome are logged automatically.',
-      'Dashboards in QuickSight or Power BI show queue trends, agent performance and AI deflection.'] },
-    'IoT and industrial IoT': { intro: 'How a reading from the field becomes an alert in the control room.', steps: [
-      'GPS trackers, electronic seals and sensors send readings over 4G or satellite, each with its own certificate.',
-      'AWS IoT Core authenticates each device and receives its messages over secure MQTT.',
-      'IoT rules filter readings and route them to storage, automatic checks and alerts.',
-      'Amazon Location Service shows live positions, route corridors and geofences on a map.',
-      'A seal opened outside an authorized point, a route deviation or a leak raises an alert, and can trigger an automated call or SMS through Amazon Connect.'] },
-    'Infrastructure and compliance': { intro: 'How changes reach production safely and repeatably.', steps: [
-      'Contact flows, Lambda code and infrastructure templates are kept in Git, so every change is tracked.',
-      'A CI/CD pipeline builds, tests and deploys each approved change automatically.',
-      'CloudFormation, CDK or Terraform creates the same environment every time, with rollback if needed.',
-      'CloudWatch metrics, logs and alarms watch the system, reviewed against the AWS Well-Architected Framework.'] },
-    'Legacy UC and telecom': { intro: 'How a legacy contact center moves to Amazon Connect without a hard cutover.', steps: [
-      'Your existing Cisco UCCX, UCCE or PBX keeps running during the migration.',
-      'SIP trunks and Cisco CUBE connect the old and new platforms, so calls can move in phases.',
-      'Queues, scripts and routing are mapped to Amazon Connect contact flows.',
-      'Agents move over in waves, with a parallel run before the final cutover.'] }
+  // Expanded flows: each stage can hold several nodes (inputs, branches, outputs). Node = [icon, label].
+  var STAGES = {
+    'Amazon Connect': { intro: 'How customer contacts from every channel move through Amazon Connect to the right person.', stages: [
+      { t: 'Customer channels', d: 'Customers reach you by phone, web chat, SMS, email or social messaging. Every contact lands in one Amazon Connect instance.', n: [['phone', 'Voice'], ['chat', 'Web chat'], ['mobile', 'SMS'], ['email', 'Email'], ['globe', 'Social messaging']] },
+      { t: 'Contact flow and IVR', d: 'Contact flows greet the customer, collect input, check business hours and look up data with Lambda.', n: [['connect', 'Amazon Connect'], ['lambda', 'Data lookup']] },
+      { t: 'Routing', d: 'Routing profiles and queues send each contact to the right place: a skilled agent, a callback or a self-service bot.', n: [['users', 'Skilled agent'], ['phone', 'Callback'], ['lex', 'Self-service bot']] },
+      { t: 'Agent workspace', d: 'A custom agent desktop shows call controls and AI suggestions, with the customer record from the CRM.', n: [['client', 'Agent desktop (CCP)'], ['database', 'CRM record']] }] },
+    'AI and agentic': { intro: 'How an AI self-service agent answers questions from any channel, grounded in your own content, with a person always one step away.', stages: [
+      { t: 'Customer question', d: 'The customer asks a question in plain language, by voice, chat or SMS.', n: [['phone', 'Voice'], ['chat', 'Chat'], ['mobile', 'SMS']] },
+      { t: 'Understand', d: 'Amazon Lex works out what the customer wants and collects any details it needs.', n: [['lex', 'Amazon Lex']] },
+      { t: 'Reason and act', d: 'A Bedrock agent plans the steps and applies guardrails such as topic limits and PII redaction.', n: [['bedrock', 'Bedrock agent']] },
+      { t: 'Ground the answer', d: 'The agent finds the answer in your own policies and FAQs, and calls approved APIs for account data.', n: [['kendra', 'Knowledge search'], ['lambda', 'Business APIs'], ['dynamodb', 'Session memory']] },
+      { t: 'Outcome', d: 'The customer gets the answer. If the agent is unsure, or the customer asks, it hands off to a live agent with the full context.', n: [['chat', 'Answer'], ['users', 'Live agent handoff']] }] },
+    'Serverless and integration': { intro: 'How events from many systems become automated work, with no servers to manage.', stages: [
+      { t: 'Event sources', d: 'Amazon Connect, your CRM, web and mobile apps and IoT devices all publish events.', n: [['connect', 'Amazon Connect'], ['database', 'CRM'], ['internet', 'Web and mobile apps'], ['iot-core', 'IoT devices']] },
+      { t: 'Route', d: 'EventBridge receives every event and routes it by rule to the right processing.', n: [['eventbridge', 'EventBridge']] },
+      { t: 'Process', d: 'Lambda runs the business logic; Step Functions runs multi-step workflows with retries and branching.', n: [['lambda', 'Lambda'], ['step-functions', 'Step Functions']] },
+      { t: 'Store and notify', d: 'Results are saved in DynamoDB, exposed through APIs and sent as notifications.', n: [['dynamodb', 'DynamoDB'], ['api-gateway', 'API Gateway'], ['sns', 'Notifications (SNS)']] }] },
+    'CRM and enterprise': { intro: 'How contacts on every channel and your CRM stay in sync in real time.', stages: [
+      { t: 'Contacts', d: 'Calls, chats and emails arrive with the customer’s number or address.', n: [['phone', 'Voice'], ['chat', 'Chat'], ['email', 'Email']] },
+      { t: 'Contact center', d: 'Amazon Connect receives the contact and starts the flow.', n: [['connect', 'Amazon Connect']] },
+      { t: 'Look up', d: 'A CTI adapter or Lambda function finds the customer in the CRM.', n: [['lambda', 'CTI adapter']] },
+      { t: 'CRM', d: 'The record opens on the agent’s screen, and the call and its outcome are logged automatically.', n: [['database', 'Salesforce'], ['database', 'ServiceNow'], ['database', 'Microsoft Dynamics']] },
+      { t: 'Report', d: 'Dashboards show queue trends, agent performance and AI deflection.', n: [['quick', 'QuickSight'], ['quick', 'Power BI']] }] },
+    'IoT and industrial IoT': { intro: 'How readings from many kinds of field devices become maps, records and alerts.', stages: [
+      { t: 'Field devices', d: 'GPS trackers, electronic seals and sensors send readings over 4G or satellite, each with its own certificate.', n: [['car', 'GPS tracker'], ['seal', 'Electronic seal'], ['iot-sensor', 'Level and temperature'], ['iot-sensor', 'Flow and pressure']] },
+      { t: 'Connect', d: 'AWS IoT Core authenticates each device and receives its messages over secure MQTT.', n: [['iot-core', 'AWS IoT Core']] },
+      { t: 'Rules', d: 'IoT rules filter readings and route them to maps, storage and automatic checks.', n: [['iot-rule', 'IoT rules']] },
+      { t: 'Use the data', d: 'Live positions and geofences on a map, every reading stored as evidence, and alerts raised on exceptions.', n: [['location', 'Live map'], ['s3', 'Evidence storage'], ['alert', 'Alerts']] },
+      { t: 'Control room', d: 'Operators work the alert queue, and critical alerts can trigger an automated call or SMS through Amazon Connect.', n: [['users', 'Operators'], ['connect', 'Automated call or SMS']] }] },
+    'Infrastructure and compliance': { intro: 'How every kind of change reaches production safely and repeatably.', stages: [
+      { t: 'Source', d: 'Contact flows, Lambda code and infrastructure templates are kept in Git, so every change is tracked.', n: [['connect', 'Contact flows'], ['lambda', 'Lambda code'], ['git', 'IaC templates']] },
+      { t: 'Pipeline', d: 'A CI/CD pipeline builds, tests and deploys each approved change automatically.', n: [['codepipeline', 'CI/CD pipeline']] },
+      { t: 'Environments', d: 'CloudFormation, CDK or Terraform creates the same environment every time, with rollback if needed.', n: [['cloudformation', 'Test'], ['cloudformation', 'Production']] },
+      { t: 'Operate', d: 'CloudWatch metrics, logs and alarms watch the system, reviewed against the AWS Well-Architected Framework.', n: [['cloudwatch', 'CloudWatch'], ['sns', 'Alarms']] }] },
+    'Legacy UC and telecom': { intro: 'How a legacy contact center moves to Amazon Connect in phases, without a hard cutover.', stages: [
+      { t: 'Current platform', d: 'Your existing Cisco UCCX, UCCE or PBX keeps running during the migration.', n: [['server', 'Cisco UCCX / UCCE'], ['server', 'Legacy PBX']] },
+      { t: 'Bridge', d: 'SIP trunks and Cisco CUBE connect the old and new platforms, so calls can move in phases.', n: [['', 'SIP trunk + CUBE']] },
+      { t: 'New platform', d: 'Queues, scripts and routing are mapped to Amazon Connect contact flows.', n: [['connect', 'Amazon Connect']] },
+      { t: 'Cutover', d: 'Agents and supervisors move over in waves, with a parallel run before the final cutover.', n: [['users', 'Agents'], ['quick', 'Supervisor dashboards']] }] }
   };
   var modal = document.createElement('div');
   modal.className = 'modal-bg'; modal.setAttribute('hidden', '');
   modal.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-x" aria-label="Close">&times;</button>' +
-    '<div class="eyebrow">How it works</div><h3 id="modalTitle"></h3><p class="modal-intro"></p><ol class="bigflow"></ol><div class="xref" aria-live="polite"></div><ul class="chips modal-chips"></ul></div>';
+    '<div class="eyebrow">How it works</div><h3 id="modalTitle"></h3><p class="modal-intro"></p><div class="bigflow"></div><div class="xref" aria-live="polite"></div><ul class="chips modal-chips"></ul></div>';
   document.body.appendChild(modal);
   var lastFocus = null;
   function closeModal() { modal.classList.remove('open'); setTimeout(function () { modal.setAttribute('hidden', ''); }, 250); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
-  var SERVICE = { chat: 'Customer channels', connect: 'Amazon Connect', users: 'Agents', client: 'Agent desktop', lex: 'Amazon Lex', bedrock: 'Amazon Bedrock', kendra: 'Amazon Kendra', eventbridge: 'Amazon EventBridge', lambda: 'AWS Lambda', 'step-functions': 'AWS Step Functions', dynamodb: 'Amazon DynamoDB', database: 'CRM', quick: 'Dashboards', 'iot-sensor': 'IoT devices', 'iot-core': 'AWS IoT Core', 'iot-rule': 'AWS IoT rules', location: 'Amazon Location Service', alert: 'Alerts', git: 'Git', codepipeline: 'CI/CD pipeline', cloudformation: 'AWS CloudFormation', cloudwatch: 'Amazon CloudWatch', server: 'Legacy PBX' };
-  var CHIPKEY = { lambda: /Lambda/, eventbridge: /EventBridge/, 'step-functions': /Step Functions/, dynamodb: /DynamoDB/, lex: /Lex/, bedrock: /Bedrock/, kendra: /Kendra/, quick: /QuickSight|Power BI/, 'iot-core': /IoT Core/, location: /Location/, cloudformation: /CloudFormation/, cloudwatch: /CloudWatch/, codepipeline: /CI\/CD/, connect: /Contact flows|Amazon Connect/, client: /Streams\.js/, database: /Salesforce|ServiceNow|Dynamics/, git: /Git/, 'iot-rule': /IoT Core/, server: /Cisco/ };
-  function cardsWith(ic) {
+  var SERVICE = { phone: 'Voice', chat: 'Chat', mobile: 'SMS', email: 'Email', globe: 'Social messaging', internet: 'Web and mobile apps', connect: 'Amazon Connect', users: 'People (agents and operators)', client: 'Agent desktop', lex: 'Amazon Lex', bedrock: 'Amazon Bedrock', kendra: 'Amazon Kendra', eventbridge: 'Amazon EventBridge', lambda: 'AWS Lambda', 'step-functions': 'AWS Step Functions', dynamodb: 'Amazon DynamoDB', 'api-gateway': 'Amazon API Gateway', sns: 'Amazon SNS', database: 'CRM', quick: 'Dashboards', car: 'GPS trackers', seal: 'Electronic seals', 'iot-sensor': 'IoT sensors', 'iot-core': 'AWS IoT Core', 'iot-rule': 'AWS IoT rules', location: 'Amazon Location Service', s3: 'Amazon S3', alert: 'Alerts', git: 'Git', codepipeline: 'CI/CD pipeline', cloudformation: 'AWS CloudFormation', cloudwatch: 'Amazon CloudWatch', server: 'Legacy platforms' };
+  var CHIPKEY = { lambda: /Lambda/, eventbridge: /EventBridge/, 'step-functions': /Step Functions/, dynamodb: /DynamoDB/, lex: /Lex/, bedrock: /Bedrock/, kendra: /Kendra/, quick: /QuickSight|Power BI/, 'iot-core': /IoT Core/, location: /Location/, cloudformation: /CloudFormation/, cloudwatch: /CloudWatch/, codepipeline: /CI\/CD/, connect: /Contact flows|Amazon Connect/, client: /Streams\.js/, database: /Salesforce|ServiceNow|Dynamics/, git: /Git/, 'iot-rule': /IoT Core/, server: /Cisco/, 'api-gateway': /API Gateway/, sns: /SNS/, s3: /S3/ };
+  var cards = {};
+  document.querySelectorAll('.tech-group').forEach(function (c) { cards[c.querySelector('h3').textContent] = c; });
+  function flowsWith(ic) {
     var out = [];
-    document.querySelectorAll('.tech-group .vflow').forEach(function (ol) {
-      var card = ol.closest('.tech-group');
-      ol.getAttribute('data-steps').split('|').forEach(function (st, i) {
-        var p = st.indexOf(':');
-        if (st.slice(0, p) === ic) out.push({ card: card, title: card.querySelector('h3').textContent, n: i + 1, label: st.slice(p + 1) });
+    Object.keys(STAGES).forEach(function (title) {
+      STAGES[title].stages.forEach(function (st, si) {
+        st.n.forEach(function (nd) { if (nd[0] === ic && !out.some(function (o) { return o.title === title && o.si === si; })) out.push({ title: title, si: si, stage: st.t, label: nd[1] }); });
       });
     });
     return out;
   }
-  function selectStep(card, li, ic, label) {
-    modal.querySelectorAll('.bigflow li').forEach(function (x) { x.classList.toggle('selected', x === li); });
+  function selectNode(title, node, ic, label) {
+    modal.querySelectorAll('.bnode').forEach(function (x) { x.classList.toggle('selected', !!ic && x.getAttribute('data-ic') === ic); });
     modal.querySelectorAll('.modal-chips li').forEach(function (c) { c.classList.toggle('match', !!(CHIPKEY[ic] && CHIPKEY[ic].test(c.textContent))); });
-    var box = modal.querySelector('.xref'), title = card.querySelector('h3').textContent;
-    var others = ic ? cardsWith(ic).filter(function (o) { return o.title !== title; }) : [];
+    var box = modal.querySelector('.xref');
+    var others = ic ? flowsWith(ic).filter(function (o) { return o.title !== title; }) : [];
     box.innerHTML = '';
     var h = document.createElement('div'); h.className = 'xref-h';
-    h.textContent = (ic ? SERVICE[ic] || label : label) + (others.length ? ': also used in these flows' : ': used only in this flow');
+    h.textContent = (ic ? SERVICE[ic] || label : label) + (others.length ? ': also part of these flows' : ': used only in this flow');
     box.appendChild(h);
     others.forEach(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'xref-link';
-      if (ic) { var im = document.createElement('img'); im.src = '/img/aws/' + ic + '.svg'; im.alt = ''; b.appendChild(im); }
-      var t = document.createElement('span'); t.innerHTML = '<strong></strong> · Step ' + o.n + ': '; t.querySelector('strong').textContent = o.title;
-      t.appendChild(document.createTextNode(o.label)); b.appendChild(t);
-      var arrow = document.createElement('em'); arrow.textContent = 'Go \u2192'; b.appendChild(arrow);
-      b.addEventListener('click', function () { openModal(o.card, ic); });
+      var im = document.createElement('img'); im.src = '/img/aws/' + ic + '.svg'; im.alt = ''; b.appendChild(im);
+      var t = document.createElement('span'); var s = document.createElement('strong'); s.textContent = o.title; t.appendChild(s);
+      t.appendChild(document.createTextNode(' · Step ' + (o.si + 1) + ' (' + o.stage + '): ' + o.label)); b.appendChild(t);
+      var arrow = document.createElement('em'); arrow.textContent = 'Go →'; b.appendChild(arrow);
+      b.addEventListener('click', function () { openModal(cards[o.title], ic); });
       box.appendChild(b);
     });
     box.classList.add('show');
   }
+  function drawLinks() {
+    var flow = modal.querySelector('.bigflow'), svg = flow.querySelector('svg.links');
+    if (!svg || window.innerWidth <= 820) { if (svg) svg.innerHTML = ''; return; }
+    var fr = flow.getBoundingClientRect(), s = '', k = 0;
+    svg.setAttribute('viewBox', '0 0 ' + fr.width + ' ' + fr.height); svg.setAttribute('width', fr.width); svg.setAttribute('height', fr.height);
+    var cols = flow.querySelectorAll('.stage');
+    for (var i = 0; i < cols.length - 1; i++) {
+      var a = cols[i].querySelectorAll('.bnode'), b = cols[i + 1].querySelectorAll('.bnode');
+      a.forEach(function (na) {
+        b.forEach(function (nb) {
+          var ra = na.getBoundingClientRect(), rb = nb.getBoundingClientRect();
+          var x1 = ra.right - fr.left, y1 = ra.top + ra.height / 2 - fr.top, x2 = rb.left - fr.left, y2 = rb.top + rb.height / 2 - fr.top, mx = (x1 + x2) / 2;
+          var d = 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+          s += '<path class="lk" d="' + d + '"/><path class="lp" d="' + d + '" pathLength="100" style="animation-delay:' + ((i * 0.9) + (k % 5) * 0.18).toFixed(2) + 's"/>';
+          k++;
+        });
+      });
+    }
+    svg.innerHTML = s;
+  }
+  window.addEventListener('resize', function () { if (!modal.hasAttribute('hidden')) drawLinks(); });
   function openModal(card, focusIc) {
-    var title = card.querySelector('h3').textContent, d = DETAILS[title] || { intro: '', steps: [] };
-    var steps = card.querySelector('.vflow').getAttribute('data-steps').split('|'), n = steps.length, cycle = n * 1.1, toSelect = null;
+    var title = card.querySelector('h3').textContent, F = STAGES[title];
+    if (!F) return;
     var m = modal.querySelector('.modal');
     m.classList.remove('swap'); void m.offsetWidth; m.classList.add('swap');
     modal.querySelector('h3').textContent = title;
-    modal.querySelector('.modal-intro').textContent = d.intro;
-    var ol = modal.querySelector('.bigflow'); ol.innerHTML = ''; ol.style.setProperty('--cycle', cycle + 's');
+    modal.querySelector('.modal-intro').textContent = F.intro;
+    var flow = modal.querySelector('.bigflow'); flow.innerHTML = '<svg class="links" aria-hidden="true"></svg>';
+    var maxN = Math.max.apply(null, F.stages.map(function (s) { return s.n.length; }));
+    flow.style.setProperty('--rows', maxN);
+    var cycle = F.stages.length * 1.1;
     var chips = modal.querySelector('.modal-chips'); chips.innerHTML = '';
     card.querySelectorAll('.chips li').forEach(function (c) { var li = document.createElement('li'); li.textContent = c.textContent; chips.appendChild(li); });
-    var xr = modal.querySelector('.xref'); xr.innerHTML = '<div class="xref-h">Click any step to see where that service fits in our other flows.</div>'; xr.classList.remove('show');
-    steps.forEach(function (st, i) {
-      var p = st.indexOf(':'), ic = st.slice(0, p), label = st.slice(p + 1);
-      var li = document.createElement('li'); li.style.animationDelay = (i * 1.1) + 's'; li.style.animationDuration = cycle + 's';
-      li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + label + '. Show where this service is used');
-      var top = document.createElement('div'); top.className = 'big-ic';
-      if (ic) { var img = document.createElement('img'); img.src = '/img/aws/' + ic + '.svg'; img.alt = ''; top.appendChild(img); } else { top.classList.add('dot'); }
-      var num = document.createElement('span'); num.className = 'big-n'; num.textContent = 'Step ' + (i + 1);
-      var h = document.createElement('strong'); h.textContent = label;
-      var pp = document.createElement('p'); pp.textContent = d.steps[i] || '';
-      li.appendChild(top); li.appendChild(num); li.appendChild(h); li.appendChild(pp); ol.appendChild(li);
-      li.addEventListener('click', function () { selectStep(card, li, ic, label); });
-      li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStep(card, li, ic, label); } });
-      if (focusIc && ic === focusIc && !toSelect) toSelect = { li: li, ic: ic, label: label };
+    var xr = modal.querySelector('.xref'); xr.innerHTML = '<div class="xref-h">Click any service to see where else it fits in our flows.</div>'; xr.classList.remove('show');
+    var focusNode = null;
+    F.stages.forEach(function (st, si) {
+      var col = document.createElement('div'); col.className = 'stage';
+      col.style.animationDelay = (si * 1.1) + 's'; col.style.animationDuration = cycle + 's';
+      var num = document.createElement('span'); num.className = 'big-n'; num.textContent = 'Step ' + (si + 1);
+      var h = document.createElement('strong'); h.className = 'stage-t'; h.textContent = st.t;
+      var nodes = document.createElement('div'); nodes.className = 'bnodes';
+      st.n.forEach(function (nd) {
+        var ic = nd[0], label = nd[1];
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'bnode'; b.setAttribute('data-ic', ic);
+        b.setAttribute('aria-label', label + ': show where this is used');
+        var icb = document.createElement('span'); icb.className = 'bn-ic';
+        if (ic) { var img = document.createElement('img'); img.src = '/img/aws/' + ic + '.svg'; img.alt = ''; icb.appendChild(img); } else { icb.classList.add('dot'); }
+        var lb = document.createElement('span'); lb.className = 'bn-l'; lb.textContent = label;
+        b.appendChild(icb); b.appendChild(lb);
+        b.addEventListener('click', function () { selectNode(title, b, ic, label); });
+        nodes.appendChild(b);
+        if (focusIc && ic === focusIc && !focusNode) focusNode = { b: b, ic: ic, label: label };
+      });
+      var p = document.createElement('p'); p.textContent = st.d;
+      col.appendChild(num); col.appendChild(h); col.appendChild(nodes); col.appendChild(p);
+      flow.appendChild(col);
     });
     if (modal.hasAttribute('hidden')) {
       lastFocus = card;
@@ -1033,7 +1095,9 @@
       document.body.style.overflow = 'hidden';
       modal.querySelector('.modal-x').focus();
     } else { m.scrollTop = 0; }
-    if (toSelect) { selectStep(card, toSelect.li, toSelect.ic, toSelect.label); toSelect.li.focus({ preventScroll: true }); }
+    requestAnimationFrame(function () { requestAnimationFrame(drawLinks); });
+    setTimeout(drawLinks, 400);
+    if (focusNode) { selectNode(title, focusNode.b, focusNode.ic, focusNode.label); focusNode.b.focus({ preventScroll: true }); }
   }
   modal.addEventListener('click', function (e) { if (e.target === modal || e.target.classList.contains('modal-x')) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hasAttribute('hidden')) closeModal(); });
