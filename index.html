@@ -116,6 +116,11 @@
   .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.4) blur(6px); }
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--navy); }
+  .brand { gap: 11px; text-decoration: none; }
+  .brand-mark { flex: none; display: block; }
+  .brand-word { display: flex; flex-direction: column; line-height: 1; }
+  .brand-word .bw1 { font-size: 19px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+  .brand-word .bw2 { font-size: 9.5px; font-weight: 600; color: #6B778A; letter-spacing: .28em; margin-top: 6px; }
   .brand:hover { text-decoration: none; }
   .nav-links { display: flex; gap: 26px; list-style: none; }
   .nav-links a { color: var(--body); font-size: 14.5px; font-weight: 500; }
@@ -310,6 +315,12 @@
   .head-row { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: center; margin-bottom: 48px; }
   .head-row .section-head { margin-bottom: 0; }
   .flow-slot { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 18px 14px; }
+  .hl-panel { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 22px 24px; }
+  .hl-t { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .hl-list { list-style: none; }
+  .hl-list li { position: relative; padding: 9px 0 9px 34px; font-size: 15px; font-weight: 500; color: var(--ink); border-top: 1px solid var(--line); }
+  .hl-list li:first-child { border-top: 0; }
+  .hl-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 22px; height: 22px; border-radius: 50%; background: var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5FAD' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat; }
   section.alt .flow-slot { background: #fff; }
   .flow-slot .flow { margin: 0; }
   .flow .hub-box { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.5; }
@@ -425,6 +436,7 @@
   /* sample dashboard */
   .clickable { cursor: pointer; }
   .flow-slot.clickable .open-hint { display: block; text-align: center; margin-top: 8px; }
+  .hl-panel.clickable .open-hint { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--blue); }
   .clickable:hover .open-hint { text-decoration: underline; }
   .dash h3 { margin-bottom: 6px; }
   .dash-note { font-size: 14px; background: var(--accent-soft); border: 1px solid #F3C9A3; color: #7A3E0A; border-radius: 10px; padding: 10px 14px; margin: 10px 0 18px; }
@@ -475,7 +487,7 @@
     .bigflow p { flex-basis: 100%; }
     .modal { padding: 28px 20px; }
   }
-  @media (max-width: 960px) { .head-row { grid-template-columns: 1fr; gap: 24px; } .flow-slot { max-width: 440px; } }
+  @media (max-width: 960px) { .head-row { grid-template-columns: 1fr; gap: 24px; } .flow-slot, .hl-panel { max-width: 440px; } }
   @keyframes ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
   .flow text { font-family: Inter, sans-serif; font-size: 13px; fill: var(--muted); }
   .flow .hub-t { fill: var(--navy); font-weight: 600; font-size: 13px; }
@@ -520,15 +532,7 @@
 <!-- NAV -->
 <header class="nav">
   <div class="wrap">
-    <a href="#" class="brand" aria-label="Babylon Knowledge home">
-      <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="10" fill="#0B1F3A"/>
-        <line x1="13" y1="9" x2="13" y2="39" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M13 9 Q28 9 28 16.5 Q28 24 13 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M13 24 Q31 24 31 31.5 Q31 39 13 39" fill="none" stroke="#D9731A" stroke-width="2.6" stroke-linecap="round"/>
-      </svg>
-      Babylon Knowledge
-    </a>
+    <a href="#" class="brand" aria-label="Babylon Knowledge home"><svg class="brand-mark" width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="8" width="16" height="9" rx="2.5" fill="#D9731A"/><rect x="10" y="20" width="28" height="9" rx="2.5" fill="#1F5FAD"/><rect x="4" y="32" width="40" height="9" rx="2.5" fill="#0B1F3A"/></svg><span class="brand-word"><span class="bw1">Babylon</span><span class="bw2">KNOWLEDGE</span></span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#solutions">Solutions</a></li>
       <li><a href="#results">Results</a></li>
@@ -627,7 +631,7 @@
       <h2>End-to-end Amazon Connect delivery</h2>
       <p>From architecture design to production deployment, we cover every layer of your contact center stack.</p>
     </div>
-    <div class="flow-slot" data-hub-icon="connect" data-in="Voice|Chat|SMS" data-hub="Amazon Connect" data-out="Resolved"></div>
+    <div class="hl-panel"><div class="hl-t">At a glance</div><ul class="hl-list"><li>Amazon Connect, Lex and Bedrock agents</li><li>Salesforce, ServiceNow and Dynamics integration</li><li>HIPAA and PCI DSS delivery</li></ul></div>
     </div>
     <div class="grid-3">
       <div class="card" data-icon="desktop"><h3>Custom contact control panel</h3><p>Agent desktops built with Streams.js, Chat.js and ConnectQ.js, with real-time AI suggestions and screen pop.</p></div>
@@ -649,7 +653,7 @@
       <h2>Track, seal and monitor critical assets on AWS</h2>
       <p>We design and build IoT platforms on AWS for fleets, cargo and pipelines: GPS trackers, electronic seals and field sensors feeding AWS IoT Core, with live maps, automatic checks and instant alerts for your control room.</p>
     </div>
-    <div class="flow-slot" data-hub-icon="iot-core" data-in="Trackers|E-seals|Sensors" data-hub="AWS IoT Core" data-out="Alerts"></div>
+    <div class="hl-panel"><div class="hl-t">At a glance</div><ul class="hl-list"><li>Live positions every 30 to 60 seconds</li><li>Critical alerts for seal and route events</li><li>A certificate per device, with a full audit trail</li></ul></div>
     </div>
     <div class="grid-3">
       <div class="card" data-icon="truck"><h3>Fleet and tanker tracking</h3><p>Live truck positions every 30 to 60 seconds, with satellite fallback, geofences and route-deviation alerts.</p></div>
@@ -671,7 +675,7 @@
       <h2>Secure data, analysis and training for public health programs</h2>
       <p>We bring our AWS data and AI work to public health: helping health departments, research programs and Tribal, state and federal partners collect, analyze and act on surveillance data, with each organization keeping control of its own data. We work directly or as a teaming partner.</p>
     </div>
-    <div class="flow-slot" data-hub-icon="s3" data-in="Case reports|Lab results|Surveys" data-hub="Secure data hub" data-out="Dashboards"></div>
+    <div class="hl-panel"><div class="hl-t">At a glance</div><ul class="hl-list"><li>Each organization keeps control of its data</li><li>Reproducible analysis in R</li><li>Built on FedRAMP-authorized AWS services</li></ul></div>
     </div>
     <div class="grid-3">
       <div class="card" data-icon="database"><h3>Surveillance data pipelines</h3><p>Intake and validation of case reports and lab results, with common data definitions and no pooling of raw records.</p></div>
@@ -886,10 +890,7 @@
 <footer>
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a href="#" class="brand" aria-label="Babylon Knowledge home">
-        <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0B1F3A"/><line x1="13" y1="9" x2="13" y2="39" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13 9 Q28 9 28 16.5 Q28 24 13 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13 24 Q31 24 31 31.5 Q31 39 13 39" fill="none" stroke="#D9731A" stroke-width="2.6" stroke-linecap="round"/></svg>
-        Babylon Knowledge
-      </a>
+      <a href="#" class="brand" aria-label="Babylon Knowledge home"><svg class="brand-mark" width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="8" width="16" height="9" rx="2.5" fill="#D9731A"/><rect x="10" y="20" width="28" height="9" rx="2.5" fill="#1F5FAD"/><rect x="4" y="32" width="40" height="9" rx="2.5" fill="#0B1F3A"/></svg><span class="brand-word"><span class="bw1">Babylon</span><span class="bw2">KNOWLEDGE</span></span></a>
       <p>Secure cloud, data and AI solutions on AWS for government and enterprise: contact centers, IoT and public health data.</p>
       <a class="foot-social" href="https://linkedin.com/in/ali-alex-nssaif-b2488a2b2" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M12 10.5V16"/></svg></a>
     </div>
@@ -1305,7 +1306,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dm.hasAttribute('hidden')) closeDash(); });
     var triggers = [];
     document.querySelectorAll('#public-health .card h3').forEach(function (h) { if (/analysis and dashboards/i.test(h.textContent)) triggers.push(h.parentNode); });
-    var ph = document.querySelector('#public-health .flow-slot'); if (ph) triggers.push(ph);
+    var ph = document.querySelector('#public-health .hl-panel'); if (ph) triggers.push(ph);
     triggers.forEach(function (t) {
       t.classList.add('clickable'); t.setAttribute('tabindex', '0'); t.setAttribute('role', 'button');
       t.setAttribute('aria-label', 'Open a sample public health dashboard');
@@ -1317,9 +1318,9 @@
   })();
 
   // reveal on scroll, staggered within each grid
-  var groups = document.querySelectorAll('.section-head, .flow-slot, .chain-slot, .grid-3, .steps, .tech-groups, .gov-grid, .id-row, .stats, .sector-list, .cert-list, .about-grid, .contact-grid');
+  var groups = document.querySelectorAll('.section-head, .flow-slot, .hl-panel, .chain-slot, .grid-3, .steps, .tech-groups, .gov-grid, .id-row, .stats, .sector-list, .cert-list, .about-grid, .contact-grid');
   groups.forEach(function (g) {
-    var kids = g.matches('.section-head, .flow-slot, .chain-slot') ? [g] : Array.prototype.slice.call(g.children);
+    var kids = g.matches('.section-head, .flow-slot, .hl-panel, .chain-slot') ? [g] : Array.prototype.slice.call(g.children);
     var boxy = g.matches('.grid-3, .tech-groups, .gov-grid, .id-row, .steps');
     kids.forEach(function (k, i) {
       k.classList.add('reveal');
@@ -1334,7 +1335,7 @@
 
   // 3D tilt that follows the mouse, plus a soft spotlight
   if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.card, .result, .id-box, .hero-card, .flow-slot').forEach(function (el) {
+    document.querySelectorAll('.card, .result, .id-box, .hero-card, .flow-slot, .hl-panel').forEach(function (el) {
       el.classList.add('tilt');
       var max = el.classList.contains('hero-card') ? 4 : 7;
       el.addEventListener('mousemove', function (e) {
